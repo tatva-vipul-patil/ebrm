@@ -1,0 +1,86 @@
+[
+  {
+    "id": "S01",
+    "file": "S01-aeml-dispensary.png",
+    "supplier": "AEML",
+    "title": "Adani — Dispensary, Andheri (E)",
+    "scenario": "Clean bill: every field reads grade A, no exceptions"
+  },
+  {
+    "id": "S02",
+    "file": "S02-tpcd-wardoffice.png",
+    "supplier": "TPCD",
+    "title": "Tata Power — Ward Office K/W",
+    "scenario": "Clean bill from Tata Power layout"
+  },
+  {
+    "id": "S03",
+    "file": "S03-best-school.png",
+    "supplier": "BEST",
+    "title": "BEST — Municipal School, Bandra (W)",
+    "scenario": "Clean bill from BEST layout"
+  },
+  {
+    "id": "S04",
+    "file": "S04-msedcl-pumping.png",
+    "supplier": "MSEDCL",
+    "title": "MSEDCL — Water Pumping Station, Dahisar (HT)",
+    "scenario": "Clean HT bill with MD, PF and kVAh"
+  },
+  {
+    "id": "S05",
+    "file": "S05-aeml-faint.png",
+    "supplier": "AEML",
+    "title": "Adani — Garden, Goregaon (faint print)",
+    "scenario": "Faint print on meter number and arrears: clerk must correct B/C fields"
+  },
+  {
+    "id": "S06",
+    "file": "S06-best-arithmetic.png",
+    "supplier": "BEST",
+    "title": "BEST — Fire Station, Borivali (total mismatch)",
+    "scenario": "R1: printed net payable is ₹1,240 more than the sum of components → bill held"
+  },
+  {
+    "id": "S07",
+    "file": "S07-tpcd-spike.png",
+    "supplier": "TPCD",
+    "title": "Tata Power — Sewage Pumping, Andheri (consumption spike)",
+    "scenario": "R2: units 85% above the 12-month average → bill held"
+  },
+  {
+    "id": "S08",
+    "file": "S08-best-hospital-tariff.png",
+    "supplier": "BEST",
+    "title": "BEST — Maternity Home, Bandra (wrong tariff)",
+    "scenario": "R3: public hospital billed on LT-II Commercial instead of LT-X(A) → annual saving shown"
+  },
+  {
+    "id": "S09",
+    "file": "S09-msedcl-md-over-cd.png",
+    "supplier": "MSEDCL",
+    "title": "MSEDCL — Water Pumping, Malad (MD above CD)",
+    "scenario": "R4: recorded MD 612 kVA exceeds contract demand 500 kVA → demand penalty"
+  },
+  {
+    "id": "S10",
+    "file": "S10-aeml-low-pf.png",
+    "supplier": "AEML",
+    "title": "Adani — Hospital, Jogeshwari (low power factor)",
+    "scenario": "R5: PF 0.82 → PF penalty charged; value of correcting PF shown"
+  },
+  {
+    "id": "S11",
+    "file": "S11-tpcd-ppd-risk.png",
+    "supplier": "TPCD",
+    "title": "Tata Power — Market, Malad (prompt-payment date close)",
+    "scenario": "R9: prompt payment date falls before the approval chain can finish → discount at risk"
+  },
+  {
+    "id": "S12",
+    "file": "S12-msedcl-unknown.png",
+    "supplier": "MSEDCL",
+    "title": "MSEDCL — consumer not in register",
+    "scenario": "Consumer number not in the master register → goes to the unmatched tray for Head Clerk mapping"
+  }
+]

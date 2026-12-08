@@ -1,0 +1,196 @@
+EBRM OCR - BILL LABELS BY SUPPLIER
+==================================
+Labels printed on each supplier's bills, one field per line.
+Labels with the same meaning are written together, separated by " / ".
+Merged with label-synonyms.txt (all synonyms each supplier prints).
+(A "/" with no spaces around it, as in "Demand/Fixed Charge", is part of the label itself.)
+
+
+----------------------------------------------------------------
+AEML (ADANI ELECTRICITY)
+----------------------------------------------------------------
+1.  Consumer Number         : Account No / Consumer No / Consumer Number / CA No / CA / A/C No
+2.  Bill Number              : Invoice No / Bill Number / Bill No
+3.  Bill Date                : Invoice Date / Bill Date
+4.  Billing Month            : Billing Month / Bill Month / Bill For / BIl Month
+5.  Due Date                 : Due Date / Due By
+6.  Prompt Payment Date      : Prompt Payment Date / Payable by Discount Date / By discount date / Discount date
+7.  Tariff Category          : Tariff Category / Tariff
+8.  Sanctioned Load (kW)     : Sanctioned Load (kW)
+9.  Contract Demand (kVA)    : Contract Demand (kVA) / Contract Demand
+10. Meter Number             : Meter No / Meter / Meter Number
+11. Previous Reading         : Previous Reading
+12. Present Reading          : Current Reading / Present Reading
+13. Multiplying Factor       : Multiplying Factor
+14. Units Consumed (kWh)     : Units Consumed (kWh) / Consumption Units(kWh) / Total units consumed / Units Consumed / Total Consumption / Actual metered kWh
+15. Units (kVAh)             : Units (kVAh)
+16. Maximum Demand (kVA)     : Maximum Demand (kVA) / Maximum Demand (MD) / MD (kVA) / Maximum recorded demand
+17. Power Factor             : Power Factor / Average Power Factor
+18. Energy Charge            : Energy Charges / Energy Charge
+19. Fixed / Demand Charge    : Fixed Charges / Fixed Charge / Demand/Fixed Charge / Demand/Flxed Charge
+20. Wheeling Charge          : Wheeling Charges / Wheeling Charge
+21. Fuel Adjustment Charge   : Fuel Adjustment Charges / PPCA / Power Purchase Cost Adjustment / Fuel Adjustment Charge (FAC) / Fuel Adjustment Charges(FAC) / Power Purchase Cost Adjustment (PPCA)
+22. Electricity Duty         : Electricity Duty / Government electricity duty / Government electrlclty duty
+23. Tax on Sale              : Tax on Sale / tax on sale of electricity / Mah. Govt. Tax on Sale of Electricity / Maharashtra Govt. tax on sale of electricity / Mah.Govt.Tax on Sale of Electricly
+24. PF Penalty / Incentive   : PF Adjustment / Power Factor (PF) penalty/incentive / Misc Charges/Power Factor (Surcharge/Incentive)
+25. Arrears                  : Arrears / Previous Outstanding / Previous Balance / Net Previous Balance / Net Previous Balance (C) / Net prevlaus balance (C) / NET PREV
+26. Net Payable              : Total Amount Payable / Net Payable / Total Payable / Payable Amount / Round Sum Payable with this Bill / Due Amount / Your bill amount payable / Round sum payable
+27. Prompt Payment Discount  : Prompt Payment Discount / (after discount of Rs
+28. Consumer Name            : Consumer Name
+29. Consumer Address         : Consumer Address / Billing Address / Supply Address / Address
+30. Connected Load (kW)      : Connected Load (kW)
+31. Billed Demand (kVA)      : Billed Demand (kVA)
+32. Units (RkVAh)            : Units (RkVAh) / Reactive Energy Consumption Lag
+33. Load Factor              : Load Factor
+34. TOD Charge               : TOD Charges / TOD 09 to 12 Hrs Energy Charge / TOD 18 to 22 Hrs Energy Charge / TOD 22 to 06 Hrs Energy Charge / Time of the day
+35. Delayed Payment Charge   : Delayed Payment Charges / Delayed payment charge on previous month's bill / Delayed Payment Charge (DPC) levied / Delayed Payment Charge
+36. Interest                 : Interest Charges / Interest on Arrears / Interest charged on arrears
+37. Current Bill Amount      : Current Month Bill / Current Bill Amount / Current month's bill amount / Currentt month bill amt
+38. Amount by Discount Date  : Prompt Payment Amount / Round sum payable by discount date / Discounted amount(Round sum) / Discounted amount
+39. Amount after Due Date    : Late Payment Amount / after due date(Round sum): / Amount after due date(Round sum) / Round sum payable after due date / After due date / Roundsum payable between
+
+
+----------------------------------------------------------------
+BEST
+----------------------------------------------------------------
+1.  Consumer Number          : Consumer No / ग्राहक क्र. / ग्राहक क्रमांक / Consumer Number / प्राहक क्र.
+2.  Bill Number              : Bill No / Invoice No / देयक क्रमांक / देयक क्र. / बिल क्रमांक
+3.  Bill Date                : Bill Date / देयक दिनांक / Date of Bill / Date ofBill: / बिल दिनांक / देयक तारीख / देपक दिनांक
+4.  Billing Month            : Billing Month / देयक महिना / Bill For / बिलाचा महिना / देयकाचा महिना / Electricity Bill for Month of / देपक पहिना
+5.  Due Date                 : Due Date / देय दिनांक / अंतिम तारीख / भरण्याची अंतिम तारीख / देयक भरण्याची अंतिम तारीख
+6.  Prompt Payment Date      : Prompt Payment By / तत्पर भरणा दिनांक / If payment is made on/before
+7.  Tariff Category          : Tariff Category / ग्राहक प्रवर्ग / Tariff / दर संकेत / दर श्रेणी / दर प्रवर्ग
+8.  Sanctioned Load (kW)     : Sanctioned Load kW / मंजूर भार / Sanctioned Load
+9.  Contract Demand (kVA)    : Contract Demand kVA / Contract Demand in KVA / करार मागणी / संविदा मागणी
+10. Meter Number             : Meter No / मिटर क्र. / मिटर क्रमांक
+11. Previous Reading         : Previous Reading / मागील रिडिंग / मागील वाचन
+12. Present Reading          : Present Reading / Current Reading / चालु रिडिंग / चालू वाचन
+13. Multiplying Factor       : Meter Multiplier / MF / गुणक अवयव
+14. Units Consumed (kWh)     : Units kWh / Units Consumed / एकूण वापर / एकूण युनिट / वापर युनिट / एकूण वीज वापर / Unlts Consumed / Street Lighting Units
+15. Units (kVAh)             : Units kVAh
+16. Maximum Demand (kVA)     : MD kVA / कमाल मागणी / नोंदवलेली कमाल मागणी
+17. Power Factor             : Power Factor / शक्ती गुणांक / सरासरी शक्ती गुणांक
+18. Energy Charge            : Energy Charges / उर्जा आकार / वीज आकार / ऊर्जा आकार
+19. Fixed / Demand Charge    : Fixed Charges / स्थिर आकार/मागणी आकार / स्थिर आकार / मागणी आकार / Fixed Charges/Demand Charges / Fixed/Demand Charge
+20. Wheeling Charge          : Wheeling Charges / व्हिलींग आकार / वहन आकार
+21. Fuel Adjustment Charge   : FAC Charges / इंधन समायोजन आकार / Fuel Adjustment Charges / इंधन समायोजन शुल्क / Fuel Adjustment Cost
+22. Electricity Duty         : Electricity Duty / विद्युत शुल्क / वीज शुल्क
+23. Tax on Sale              : Tax on Sale / M.Tax Sale on Electricity / Tax Sale on Electricity / वीज विक्री कर / Maharashtra Tax
+24. PF Penalty / Incentive   : PF Charges / Power Factor Penalty / शक्ती गुणांक दंड / शक्ती गुणांक प्रोत्साहन / Power Factor Penalty /Incentive
+25. Arrears                  : Arrears / निव्वळ बाकी / Net Arrears / Past Dues / निव्वळ बाकी(क) / मागील थकबाकी / निव्वळ थकबाकी / एकूण थकबाकी / Net Arrears (C)
+26. Net Payable              : Amount Payable / देयक देय रक्कम / देयकाची एकूण रक्कम / Total Bill Amount (Rounded) / Bill Amount Before Due Date / देयक रक्कम / एकूण देय रक्कम / निव्वळ देय रक्कम / BilAmount Before Due Date / Bill Amount / Grand Total / देय दिनांका पूर्वी रक्कम / देयकाची रक्कम / देपकाची रककम
+27. Prompt Payment Discount  : Prompt Payment Rebate / तत्पर प्रदान सूट / Prompt Payment Discount / तत्पर देयक भरणा / तत्पर भरणा सूट
+28. Consumer Name            : Consumer Name / ग्राहकाचे नाव
+29. Consumer Address         : Consumer Address / पत्ता / Billing Address / Supply Address / Address / देयक पाठविण्याचा पत्ता / ग्राहकाचा पत्ता / पुरवठा पत्ता / Power Supply Address
+30. Connected Load (kW)      : Connected Load kW / जोडलेला भार / जोड भार / Connected load in KW
+31. Billed Demand (kVA)      : Billed Demand kVA / Billing Demand in KVA / आकारलेली मागणी / देयक मागणी
+32. Units (RkVAh)            : RkVAh
+33. Load Factor              : Load Factor / भार घटक
+34. TOD Charge               : TOD Charges / टी.ओ.डी. आकार
+35. Delayed Payment Charge   : Delayed Payment Charges / विलंब आकार / DPC
+36. Interest                 : Interest Charges / Interest on Arrears / थकबाकीवरील व्याज / Intrest on Arrears / Interest charged on arrears
+37. Current Bill Amount      : Current Bill Amount / चालू देयक रक्कम / चालू देयकाची रक्कम / चाल देयकाची रक्कम / Total Current Month charges (A+ B) / Current month's bill amount / चालू वीज देयक / Current Months Bill Amount (A)
+38. Amount by Discount Date  : Prompt Payment Amount / तत्पर भरणा रक्कम
+39. Amount after Due Date    : Late Payment Amount / Bill Amount After Due Date / Amount payable after due date / देय दिनांकानंतर रक्कम
+
+
+----------------------------------------------------------------
+MSEDCL (MAHAVITARAN)
+----------------------------------------------------------------
+1.  Consumer Number          : Consumer Number / ग्राहक क्रमांक / Consumer No. / ग्राहक क्र. / ्राहक क्रमांक
+2.  Bill Number              : Bill Number / Bill No.(GGN) / देयक क्रमांक / देयक क्र. / बिल क्रमांक
+3.  Bill Date                : Date of Bill / देयक दिनांक / Bill Date / बिल दिनांक / देयक तारीख
+4.  Billing Month            : Bill Month / Bill of Supply for the Month / देयक महिना / बिलाचा महिना / देयकाचा महिना / वीज पुरवठा देयक माहे / वीज पुरवठा देयक / BILL OF SUPPLY FOR THE MONTH OF
+5.  Due Date                 : Due Date / देय दिनांक / अंतिम तारीख / या तारखे नंतर भरल्यास / भरण्याची अंतिम तारीख / देयक भरण्याची अंतिम तारीख / अंतिम तारीरख
+6.  Prompt Payment Date      : Prompt Payment Date / If Paid Upto / या तारखे पर्यत भरल्यास / तत्पर भरणा दिनांक / या तारखे पर्यल भरल्यास
+7.  Tariff Category          : Tariff Category / दर संकेत / ग्राहक प्रवर्ग / दर श्रेणी / Tariff
+8.  Sanctioned Load (kW)     : Sanctioned Load / मंजुर भार
+9.  Contract Demand (kVA)    : Contract Demand / Contract Demand (KVA) / करार मागणी / संविदा मागणी
+10. Meter Number             : Meter Number / मिटर क्रमांक / Meter No. / मिटर क्र.
+11. Previous Reading         : Previous Reading / मागील रिडिंग / मागील वाचन
+12. Present Reading          : Current Reading / चालु रिडिंग / चालू वाचन
+13. Multiplying Factor       : Multiplying Factor / गुणक अवयव
+14. Units Consumed (kWh)     : Billed Units kWh / एकूण वापर / Total Consumption / एकूण युनिट / वापर युनिट / एकूण वीज वापर / एकूण
+15. Units (kVAh)             : Billed Units kVAh
+16. Maximum Demand (kVA)     : Recorded Demand kVA / Recorded Maximum Demand / कमाल मागणी / नोंदवलेली कमाल मागणी / KVA (MD) / Recorded MD / Recorded Demand
+17. Power Factor             : Average Power Factor / Avg. P.F. / Billed PF / शक्ती गुणांक / सरासरी शक्ती गुणांक
+18. Energy Charge            : Energy Charges / वीज आकार / उर्जा आकार / ऊर्जा आकार
+19. Fixed / Demand Charge    : Demand Charges / स्थिर आकार / स्थिर आकार/मागणी आकार / मागणी आकार
+20. Wheeling Charge          : Wheeling Charges / वहन आकार / व्हिलींग आकार
+21. Fuel Adjustment Charge   : FAC / इंधन समायोजन आकार / इंधन समायोजन शुल्क
+22. Electricity Duty         : Electricity Duty / वीज शुल्क / विद्युत शुल्क
+23. Tax on Sale              : Tax on Sale / वीज विक्री कर
+24. PF Penalty / Incentive   : Power Factor Adjustment / P.F. Penal / शक्ती गुणांक दंड / शक्ती गुणांक प्रोत्साहन / P.F. Penal Charges/P.F. Inc.
+25. Arrears                  : Arrears / एकूण थकबाकी/जमा / Principal Arrears / Principle Arrears / निव्वळ बाकी / मागील थकबाकी / निव्वळ थकबाकी / एकूण थकबाकी
+26. Net Payable              : Net Bill Amount / देयक रक्कम / पूर्णांक देयक / Total Bill (Rounded) / Total Bill Amount (Rounded) / पूर्णांक देयक(रु.) / एकूण देय रक्कम / निव्वळ देय रक्कम / Total Bill Amount Payable / Before PPD
+27. Prompt Payment Discount  : Prompt Payment Discount / तत्पर देयक भरणा / तत्पर प्रदान सूट / तत्पर भरणा सूट
+28. Consumer Name            : Consumer Name / ग्राहकाचे नाव
+29. Consumer Address         : Consumer Address / Billing Address / Supply Address / Address / पत्ता / देयक पाठविण्याचा पत्ता / ग्राहकाचा पत्ता / पुरवठा पत्ता / Adresss
+30. Connected Load (kW)      : Connected Load / जोडलेला भार / जोड भार
+31. Billed Demand (kVA)      : Billed Demand / Billing Demand / आकारलेली मागणी / देयक मागणी / Billed Demand (KVA)
+32. Units (RkVAh)            : RkVAh / RKVAH (LAG)
+33. Load Factor              : Load Factor / भार घटक / L.F.
+34. TOD Charge               : TOD Tariff EC / TOD Charges / TOD Tariff Charges / टी.ओ.डी. आकार
+35. Delayed Payment Charge   : Delayed Payment Charges / DPC / विलंब आकार
+36. Interest                 : Interest Charges / व्याज / थकबाकीवरील व्याज / Current Interest
+37. Current Bill Amount      : Current Bill Amount / Current Bill / चालू वीज देयक / चालू वीज देयक(रु.) / चालू देयक रक्कम / TOTAL CURRENT BILL / TOTAL CURRENT BILL AS PER TARIFF
+38. Amount by Discount Date  : Prompt Payment Amount / Discounted Amount / तत्पर भरणा रक्कम / After PPD
+39. Amount after Due Date    : Late Payment Amount / Late Payable Amount / या तारखे नंतर / देय दिनांकानंतर रक्कम / After this date / IF PAID AFTER
+
+
+----------------------------------------------------------------
+TATA POWER
+----------------------------------------------------------------
+1.  Consumer Number          : CA Number / Consumer No / Consumer Number / CA No / Consumer Number (CA no.)
+2.  Bill Number              : Bill Number / Bill No / BiI No
+3.  Bill Date                : Bill Date / Blll Date
+4.  Billing Month            : Bill Month
+5.  Due Date                 : Due Date
+6.  Prompt Payment Date      : Early Payment Date / Discount Date / Prompt Payment Date
+7.  Tariff Category          : Tariff / Tari Category / Tarl Category / Tariff Category
+8.  Sanctioned Load (kW)     : Sanctioned Load kW / Sanctioned Ioad (kW)
+9.  Contract Demand (kVA)    : Contract Demand kVA / Sanctioned Demand kVA
+10. Meter Number             : Meter Number / Meter No
+11. Previous Reading         : Opening Reading / Opening Rdg / Opening Rdg.(b)
+12. Present Reading          : Closing Reading / Closing Rdg / Closing Rdg.(a)
+13. Multiplying Factor       : MF
+14. Units Consumed (kWh)     : Energy Consumed kWh / Total UNITS(kWh) / Total kWh
+15. Units (kVAh)             : Energy Consumed kVAh / Total kVAh / Billed Units
+16. Maximum Demand (kVA)     : Recorded MD kVA / RMD(kVA) / Maximum Demand kVA / Recorded Maximum Demand
+17. Power Factor             : Average PF / Power Factor
+18. Energy Charge            : Energy Charges
+19. Fixed / Demand Charge    : Demand Charges / Fixed Charges
+20. Wheeling Charge          : Wheeling Charges
+21. Fuel Adjustment Charge   : FAC / Power Purchase Cost Adjustment / Fuel Adjustment Charges
+22. Electricity Duty         : Electricity Duty
+23. Tax on Sale              : TOSE / Tax on Sale of Electricity
+24. PF Penalty / Incentive   : PF Adjustment Amount / Power Factor Surcharge/Incentive
+25. Arrears                  : Previous Balance / Past Dues / Outstanding Amount
+26. Net Payable              : Net Amount Payable / Total Amount Payable / Total Amount Before Due Date / Bill Amount
+27. Prompt Payment Discount  : Early Payment Rebate / Prompt Payment Discount / Discount (if paid on
+28. Consumer Name            : Name / ConsumerName
+29. Consumer Address         : Consumer Address / Billing Address / Supply Address / Address
+30. Connected Load (kW)      : Connected Load kW / Connected Load
+31. Billed Demand (kVA)      : Billed Demand kVA / BMD(kVA)
+32. Units (RkVAh)            : RkVAh Lag / Total RkVAh / RkVAh
+33. Load Factor              : Load Factor
+34. TOD Charge               : TOD Charges / ToD-1 Rebate / ToD-2 / ToD-3 / ToD-4 / ToD-5
+35. Delayed Payment Charge   : Delayed Payment Charges / Delayed P ayment Charges
+36. Interest                 : Interest / Interest on Arrears
+37. Current Bill Amount      : Current Bill Amount / Current B ill Amount / Current BillI Amount / Current BilI Amount
+38. Amount by Discount Date  : Early Payment Amount / Amount By Discount Date / Amt by Disc Dt
+39. Amount after Due Date    : Late Payment Amount / Amount After Due Date / Amt After Due Dt
+
+
+----------------------------------------------------------------
+ANY SUPPLIER (Consumer Name, only when the row STARTS with the label + colon)
+----------------------------------------------------------------
+28. Consumer Name            : Name: / Consumer Name: / Customer Name: / Name of Consumer: / Consumer: / Supply to: / Premises: / ग्राहकाचे नाव: / नाव:
+
+----------------------------------------------------------------
+NOT READ AS LABELS ON PURPOSE
+----------------------------------------------------------------
+BEST   'Current Bill Amount' (this is A+B; the bill amount is 'Current Months Bill Amount (A)')
+MSEDCL 'DPC' (charged only if paid late)
+TATA   'Billed Units' (kVAh on HT bills)
+Marathi payment-slip sentences ('या तारखे पर्यंत / नंतर भरल्यास') are read by patterns.

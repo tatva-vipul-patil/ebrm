@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PaddleOCR trial – how it reads</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+  header { background: #1f2937; color: #fff; padding: 12px 20px; }
+  header h1 { margin: 0; font-size: 18px; }
+  .bar { padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #fff; border-bottom: 1px solid #ddd; }
+  button { padding: 6px 14px; cursor: pointer; }
+  #status { color: #555; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 20px; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px; overflow: auto; max-height: 80vh; }
+  canvas { max-width: 100%; height: auto; display: block; }
+  .tabs button.active { background: #1f2937; color: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border-bottom: 1px solid #eee; padding: 4px 6px; text-align: left; vertical-align: top; }
+  tr.hl { background: #fff3c4; }
+  tr:hover { background: #eef6ff; cursor: pointer; }
+  .low { color: #c00; font-weight: 600; }
+  pre { font-size: 12px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .legend { font-size: 12px; color: #555; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header><h1>PaddleOCR trial: upload a scan and see everything it reads</h1></header>
+
+<div class="bar">
+  <input type="file" id="file" accept="image/*,.pdf">
+  <label>Language
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="devanagari">Marathi / Hindi (Devanagari)</option>
+    </select>
+  </label>
+  <button id="go">Read document</button>
+  <label>Page <select id="page"></select></label>
+  <button id="download" disabled>Download JSON</button>
+  <span id="status"></span>
+</div>
+
+<main>
+  <div class="panel">
+    <div class="legend">Green box = a text region the detector found (step 1). Red = confidence &lt; 0.80. Click a row on the right to highlight it.</div>
+    <canvas id="canvas"></canvas>
+  </div>
+  <div class="panel">
+    <div class="tabs">
+      <button data-tab="lines" class="active">Lines (raw)</button>
+      <button data-tab="rows">Rows</button>
+      <button data-tab="kv">Key : Value</button>
+      <button data-tab="text">Full text</button>
+      <button data-tab="json">JSON</button>
+    </div>
+    <div id="view" style="margin-top:8px"></div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let result = null, pageImages = [], current = 0, selected = null, tab = "lines";
+
+$("go").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) return alert("Choose a file first");
+  $("status").textContent = "Reading… (first run loads the models, can take a minute)";
+  const q = new URLSearchParams({ filename: f.name, lang: $("lang").value });
+  const t0 = performance.now();
+  const r = await fetch("/ocr?" + q, { method: "POST", body: f });
+  result = await r.json();
+  if (!r.ok) { $("status").textContent = "Error: " + result.error; return; }
+  pageImages = await renderPages(f, result.page_count);
+  $("page").innerHTML = result.pages.map((p, i) => `<option value="${i}">${p.page}</option>`).join("");
+  $("download").disabled = false;
+  const n = result.pages.reduce((a, p) => a + p.lines.length, 0);
+  $("status").textContent = `${n} lines in ${((performance.now() - t0) / 1000).toFixed(1)}s · saved to ${result.saved_to}`;
+  current = 0; selected = null; draw(); show();
+};
+
+// Images show directly; PDFs: the server rendered them, so we just draw boxes on a blank page of the same size.
+async function renderPages(file, count) {
+  if (file.type.startsWith("image/")) {
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await img.decode();
+    return [img];
+  }
+  return Array(count).fill(null);
+}
+
+$("page").onchange = e => { current = +e.target.value; selected = null; draw(); show(); };
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+  a.download = (result.file || "ocr") + ".json";
+  a.click();
+};
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); tab = b.dataset.tab; show();
+});
+
+function draw() {
+  const p = result.pages[current], c = $("canvas"), ctx = c.getContext("2d");
+  c.width = p.width; c.height = p.height;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+  if (pageImages[current]) ctx.drawImage(pageImages[current], 0, 0, p.width, p.height);
+  const lw = Math.max(2, p.width / 600);
+  for (const l of p.lines) {
+    ctx.beginPath();
+    l.polygon.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.closePath();
+    ctx.lineWidth = l.id === selected ? lw * 3 : lw;
+    ctx.strokeStyle = l.id === selected ? "#2563eb" : l.confidence < 0.8 ? "#dc2626" : "#16a34a";
+    ctx.stroke();
+    if (!pageImages[current]) {  // PDF: write the read text where it was found
+      ctx.fillStyle = "#111"; ctx.font = `${Math.max(10, l.box[3] * 0.7)}px sans-serif`;
+      ctx.fillText(l.text, l.box[0], l.box[1] + l.box[3] * 0.8);
+    }
+    ctx.fillStyle = "#2563eb"; ctx.font = `${Math.max(10, p.width / 120)}px sans-serif`;
+    ctx.fillText(l.id, l.polygon[0][0], l.polygon[0][1] - 2);
+  }
+}
+
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function show() {
+  const p = result.pages[current], v = $("view");
+  if (tab === "lines") {
+    v.innerHTML = `<p style="font-size:12px;color:#555">${esc(p.how_it_read.step1_detection)} → ${esc(p.how_it_read.step2_recognition)} · ${p.seconds}s</p>
+      <table><tr><th>#</th><th>text</th><th>conf</th><th>box [x,y,w,h]</th></tr>` +
+      p.lines.map(l => `<tr data-id="${l.id}" class="${l.id === selected ? "hl" : ""}">
+        <td>${l.id}</td><td>${esc(l.text)}</td>
+        <td class="${l.confidence < 0.8 ? "low" : ""}">${l.confidence.toFixed(3)}</td>
+        <td>${l.box.join(", ")}</td></tr>`).join("") + "</table>";
+    v.querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = () => { selected = +tr.dataset.id; draw(); show(); });
+  } else if (tab === "rows") {
+    v.innerHTML = "<table><tr><th>row</th><th>line ids</th><th>text (left → right)</th></tr>" +
+      p.rows.map(r => `<tr><td>${r.row}</td><td>${r.line_ids.join(",")}</td><td>${esc(r.text)}</td></tr>`).join("") + "</table>";
+  } else if (tab === "kv") {
+    v.innerHTML = p.key_values.length
+      ? "<table><tr><th>key</th><th>value</th><th>row</th></tr>" +
+        p.key_values.map(k => `<tr><td>${esc(k.key)}</td><td>${esc(k.value)}</td><td>${k.row}</td></tr>`).join("") + "</table>"
+      : "<p>No 'Key: Value' lines found on this page.</p>";
+  } else if (tab === "text") {
+    v.innerHTML = `<pre>${esc(p.full_text)}</pre>`;
+  } else {
+    v.innerHTML = `<pre>${esc(JSON.stringify(result, null, 2))}</pre>`;
+  }
+}
+</script>
+</body>
+</html>

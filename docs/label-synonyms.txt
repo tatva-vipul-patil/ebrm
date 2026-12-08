@@ -1,0 +1,611 @@
+EBRM OCR - LABEL SYNONYMS (same field, different printed names)
+================================================================
+GENERATED from src/domain/ocr/labels.json by `npm run labels:doc`. Do not edit by hand:
+change labels.json, then run npm run labels:doc and npx vitest run src/domain/ocr.
+
+How the extractor uses these:
+  1. A bill is read first with its own supplier's labels.
+  2. A field still empty is read again with the labels of the other suppliers
+     (value then at most grade B, marked for checking).
+  3. Labels marked [own supplier only] are too short or too common to be used
+     on another supplier's bill (they would match the wrong text).
+  4. Labels marked [table header only] count only on a table header row.
+  Spacing / punctuation / capital letters do not matter ('Consumer No.' = 'consumer no').
+  Marathi labels also match with vowel signs dropped (OCR often loses them).
+  Spelling slips the OCR makes ('BiI No', 'Blll Date') are kept on purpose.
+
+Format:  label   (suppliers that print it)
+
+----------------------------------------------------------------
+1. CONSUMER NUMBER   [consumer_no_printed]
+----------------------------------------------------------------
+  English:
+    - Account No   (Adani)
+    - Consumer No   (Adani, BEST, MSEDCL, Tata)
+    - Consumer Number   (Adani, BEST, MSEDCL, Tata)
+    - CA No   (Adani, Tata)
+    - CA   (Adani)   [own supplier only]
+    - A/C No   (Adani)
+    - CA Number   (Tata)
+    - Consumer Number (CA no.)   (Tata)
+  Marathi:
+    - ग्राहक क्र.   (BEST, MSEDCL)
+    - ग्राहक क्रमांक   (BEST, MSEDCL)
+    - प्राहक क्र.   (BEST)
+    - ्राहक क्रमांक   (MSEDCL)
+
+----------------------------------------------------------------
+2. BILL NUMBER   [supplier_bill_no]
+----------------------------------------------------------------
+  English:
+    - Invoice No   (Adani, BEST)
+    - Bill Number   (Adani, MSEDCL, Tata)
+    - Bill No   (Adani, BEST, Tata)
+    - Bill No.(GGN)   (MSEDCL)
+    - BiI No   (Tata)
+  Marathi:
+    - देयक क्रमांक   (BEST, MSEDCL)
+    - देयक क्र.   (BEST, MSEDCL)
+    - बिल क्रमांक   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+3. BILL DATE   [bill_date]
+----------------------------------------------------------------
+  English:
+    - Invoice Date   (Adani)
+    - Bill Date   (Adani, BEST, MSEDCL, Tata)
+    - Date of Bill   (BEST, MSEDCL)
+    - Blll Date   (Tata)
+  Marathi:
+    - देयक दिनांक   (BEST, MSEDCL)
+    - बिल दिनांक   (BEST, MSEDCL)
+    - देयक तारीख   (BEST, MSEDCL)
+    - देपक दिनांक   (BEST)
+
+----------------------------------------------------------------
+4. BILLING MONTH   [bill_month]
+----------------------------------------------------------------
+  English:
+    - Billing Month   (Adani, BEST)
+    - Bill Month   (Adani, MSEDCL, Tata)
+    - Bill For   (Adani, BEST)   [own supplier only]
+    - BIl Month   (Adani)
+    - Electricity Bill for Month of   (BEST)
+    - Bill of Supply for the Month   (MSEDCL)
+    - BILL OF SUPPLY FOR THE MONTH OF   (MSEDCL)
+  Marathi:
+    - देयक महिना   (BEST, MSEDCL)
+    - बिलाचा महिना   (BEST, MSEDCL)
+    - देयकाचा महिना   (BEST, MSEDCL)
+    - देपक पहिना   (BEST)
+    - वीज पुरवठा देयक माहे   (MSEDCL)
+    - वीज पुरवठा देयक   (MSEDCL)
+
+----------------------------------------------------------------
+5. DUE DATE   [due_date]
+----------------------------------------------------------------
+  English:
+    - Due Date   (Adani, BEST, MSEDCL, Tata)
+    - Due By   (Adani)
+  Marathi:
+    - देय दिनांक   (BEST, MSEDCL)
+    - अंतिम तारीख   (BEST, MSEDCL)
+    - भरण्याची अंतिम तारीख   (BEST, MSEDCL)
+    - देयक भरण्याची अंतिम तारीख   (BEST, MSEDCL)
+    - या तारखे नंतर भरल्यास   (MSEDCL)
+    - अंतिम तारीरख   (MSEDCL)
+
+----------------------------------------------------------------
+6. PROMPT PAYMENT (DISCOUNT) DATE   [ppd_date]
+----------------------------------------------------------------
+  English:
+    - Prompt Payment Date   (Adani, MSEDCL, Tata)
+    - Payable by Discount Date   (Adani)
+    - By discount date   (Adani)
+    - Discount date   (Adani, Tata)
+    - Prompt Payment By   (BEST)
+    - If payment is made on/before   (BEST)
+    - If Paid Upto   (MSEDCL)
+    - Early Payment Date   (Tata)
+  Marathi:
+    - तत्पर भरणा दिनांक   (BEST, MSEDCL)
+    - या तारखे पर्यत भरल्यास   (MSEDCL)
+    - या तारखे पर्यल भरल्यास   (MSEDCL)
+
+----------------------------------------------------------------
+7. TARIFF CATEGORY   [tariff_category_printed]
+----------------------------------------------------------------
+  English:
+    - Tariff Category   (Adani, BEST, MSEDCL, Tata)
+    - Tariff   (Adani, BEST, MSEDCL, Tata)   [own supplier only]
+    - Tari Category   (Tata)
+    - Tarl Category   (Tata)
+  Marathi:
+    - ग्राहक प्रवर्ग   (BEST, MSEDCL)
+    - दर संकेत   (BEST, MSEDCL)
+    - दर श्रेणी   (BEST, MSEDCL)
+    - दर प्रवर्ग   (BEST)
+
+----------------------------------------------------------------
+8. SANCTIONED LOAD (kW)   [sanctioned_load_kw]
+----------------------------------------------------------------
+  English:
+    - Sanctioned Load (kW)   (Adani, BEST, Tata)
+    - Sanctioned Load   (BEST, MSEDCL)
+    - Sanctioned Ioad (kW)   (Tata)
+  Marathi:
+    - मंजूर भार   (BEST)
+    - मंजुर भार   (MSEDCL)
+
+----------------------------------------------------------------
+9. CONTRACT DEMAND (kVA)   [contract_demand_kva]
+----------------------------------------------------------------
+  English:
+    - Contract Demand (kVA)   (Adani, BEST, MSEDCL, Tata)
+    - Contract Demand   (Adani, MSEDCL)
+    - Contract Demand in KVA   (BEST)
+    - Sanctioned Demand kVA   (Tata)
+  Marathi:
+    - करार मागणी   (BEST, MSEDCL)
+    - संविदा मागणी   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+10. METER NUMBER   [meter_no]
+----------------------------------------------------------------
+  English:
+    - Meter No   (Adani, BEST, MSEDCL, Tata)
+    - Meter   (Adani)   [own supplier only]
+    - Meter Number   (Adani, MSEDCL, Tata)
+  Marathi:
+    - मिटर क्र.   (BEST, MSEDCL)
+    - मिटर क्रमांक   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+11. PREVIOUS READING   [previous_reading]
+----------------------------------------------------------------
+  English:
+    - Previous Reading   (Adani, BEST, MSEDCL)
+    - Opening Reading   (Tata)
+    - Opening Rdg   (Tata)
+    - Opening Rdg.(b)   (Tata)
+  Marathi:
+    - मागील रिडिंग   (BEST, MSEDCL)
+    - मागील वाचन   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+12. PRESENT READING   [present_reading]
+----------------------------------------------------------------
+  English:
+    - Current Reading   (Adani, BEST, MSEDCL)
+    - Present Reading   (Adani, BEST)
+    - Closing Reading   (Tata)
+    - Closing Rdg   (Tata)
+    - Closing Rdg.(a)   (Tata)
+  Marathi:
+    - चालु रिडिंग   (BEST, MSEDCL)
+    - चालू वाचन   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+13. MULTIPLYING FACTOR   [multiplying_factor]
+----------------------------------------------------------------
+  English:
+    - Multiplying Factor   (Adani, MSEDCL)
+    - Meter Multiplier   (BEST)
+    - MF   (BEST, Tata)   [own supplier only]
+  Marathi:
+    - गुणक अवयव   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+14. UNITS CONSUMED (kWh)   [energy_kwh]
+----------------------------------------------------------------
+  English:
+    - Units Consumed (kWh)   (Adani)
+    - Consumption Units(kWh)   (Adani)
+    - Total units consumed   (Adani)
+    - Total Consumption   (Adani, MSEDCL)
+    - Actual metered kWh   (Adani)
+    - Units kWh   (BEST)
+    - Units Consumed   (BEST)
+    - Unlts Consumed   (BEST)
+    - Street Lighting Units   (BEST)
+    - Billed Units kWh   (MSEDCL)
+    - Energy Consumed kWh   (Tata)
+    - Total kWh   (Tata)
+    - Total UNITS(kWh)   (Tata)
+  Marathi:
+    - एकूण वापर   (BEST, MSEDCL)
+    - एकूण युनिट   (BEST, MSEDCL)
+    - वापर युनिट   (BEST, MSEDCL)
+    - एकूण वीज वापर   (BEST, MSEDCL)
+    - एकूण   (MSEDCL)   [own supplier only] [table header only]
+
+----------------------------------------------------------------
+15. UNITS (kVAh)   [energy_kvah]
+----------------------------------------------------------------
+  English:
+    - Units (kVAh)   (Adani, BEST)
+    - Billed Units kVAh   (MSEDCL)
+    - Energy Consumed kVAh   (Tata)
+    - Total kVAh   (Tata)
+    - Billed Units   (Tata)   [own supplier only]
+
+----------------------------------------------------------------
+16. MAXIMUM DEMAND (kVA)   [recorded_md_kva]
+----------------------------------------------------------------
+  English:
+    - Maximum Demand (kVA)   (Adani, Tata)
+    - Maximum Demand (MD)   (Adani)
+    - MD (kVA)   (Adani, BEST)
+    - Maximum recorded demand   (Adani)
+    - Recorded Demand kVA   (MSEDCL)
+    - Recorded Maximum Demand   (MSEDCL, Tata)
+    - KVA (MD)   (MSEDCL)
+    - Recorded MD   (MSEDCL)
+    - Recorded Demand   (MSEDCL)
+    - Recorded MD kVA   (Tata)
+    - RMD(kVA)   (Tata)
+  Marathi:
+    - कमाल मागणी   (BEST, MSEDCL)
+    - नोंदवलेली कमाल मागणी   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+17. POWER FACTOR   [recorded_pf]
+----------------------------------------------------------------
+  English:
+    - Power Factor   (Adani, BEST, Tata)
+    - Average Power Factor   (Adani, MSEDCL)
+    - Avg. P.F.   (MSEDCL)
+    - Billed PF   (MSEDCL)
+    - Average PF   (Tata)
+  Marathi:
+    - शक्ती गुणांक   (BEST, MSEDCL)
+    - सरासरी शक्ती गुणांक   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+18. ENERGY CHARGE   [energy_charge_amount]
+----------------------------------------------------------------
+  English:
+    - Energy Charges   (Adani, BEST, MSEDCL, Tata)
+    - Energy Charge   (Adani)
+  Marathi:
+    - उर्जा आकार   (BEST, MSEDCL)
+    - वीज आकार   (BEST, MSEDCL)
+    - ऊर्जा आकार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+19. FIXED / DEMAND CHARGE   [fixed_charge_amount]
+----------------------------------------------------------------
+  English:
+    - Fixed Charges   (Adani, BEST, Tata)
+    - Fixed Charge   (Adani)
+    - Demand/Fixed Charge   (Adani)
+    - Demand/Flxed Charge   (Adani)
+    - Fixed Charges/Demand Charges   (BEST)
+    - Fixed/Demand Charge   (BEST)
+    - Demand Charges   (MSEDCL, Tata)
+  Marathi:
+    - स्थिर आकार/मागणी आकार   (BEST, MSEDCL)
+    - स्थिर आकार   (BEST, MSEDCL)
+    - मागणी आकार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+20. WHEELING CHARGE   [wheeling_charge_amount]
+----------------------------------------------------------------
+  English:
+    - Wheeling Charges   (Adani, BEST, MSEDCL, Tata)
+    - Wheeling Charge   (Adani)
+  Marathi:
+    - व्हिलींग आकार   (BEST, MSEDCL)
+    - वहन आकार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+21. FUEL ADJUSTMENT CHARGE (FAC)   [fac_amount]
+----------------------------------------------------------------
+  English:
+    - Fuel Adjustment Charges   (Adani, BEST, Tata)
+    - PPCA   (Adani)   [own supplier only]
+    - Power Purchase Cost Adjustment   (Adani, Tata)
+    - Fuel Adjustment Charge (FAC)   (Adani)
+    - Fuel Adjustment Charges(FAC)   (Adani)
+    - Power Purchase Cost Adjustment (PPCA)   (Adani)
+    - FAC Charges   (BEST)
+    - Fuel Adjustment Cost   (BEST)
+    - FAC   (MSEDCL, Tata)   [own supplier only]
+  Marathi:
+    - इंधन समायोजन आकार   (BEST, MSEDCL)
+    - इंधन समायोजन शुल्क   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+22. ELECTRICITY DUTY   [electricity_duty_amount]
+----------------------------------------------------------------
+  English:
+    - Electricity Duty   (Adani, BEST, MSEDCL, Tata)
+    - Government electricity duty   (Adani)
+    - Government electrlclty duty   (Adani)
+  Marathi:
+    - विद्युत शुल्क   (BEST, MSEDCL)
+    - वीज शुल्क   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+23. TAX ON SALE   [tax_on_sale_amount]
+----------------------------------------------------------------
+  English:
+    - Tax on Sale   (Adani, BEST, MSEDCL)
+    - tax on sale of electricity   (Adani, Tata)
+    - Mah. Govt. Tax on Sale of Electricity   (Adani)
+    - Maharashtra Govt. tax on sale of electricity   (Adani)
+    - Mah.Govt.Tax on Sale of Electricly   (Adani)
+    - M.Tax Sale on Electricity   (BEST)
+    - Tax Sale on Electricity   (BEST)
+    - Maharashtra Tax   (BEST)
+    - TOSE   (Tata)   [own supplier only]
+  Marathi:
+    - वीज विक्री कर   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+24. POWER FACTOR PENALTY / INCENTIVE   [pf_adjustment_amount]
+----------------------------------------------------------------
+  English:
+    - PF Adjustment   (Adani)
+    - Power Factor (PF) penalty/incentive   (Adani)
+    - Misc Charges/Power Factor (Surcharge/Incentive)   (Adani)
+    - PF Charges   (BEST)
+    - Power Factor Penalty   (BEST)
+    - Power Factor Penalty /Incentive   (BEST)
+    - Power Factor Adjustment   (MSEDCL)
+    - P.F. Penal   (MSEDCL)
+    - P.F. Penal Charges/P.F. Inc.   (MSEDCL)
+    - PF Adjustment Amount   (Tata)
+    - Power Factor Surcharge/Incentive   (Tata)
+  Marathi:
+    - शक्ती गुणांक दंड   (BEST, MSEDCL)
+    - शक्ती गुणांक प्रोत्साहन   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+25. ARREARS / PREVIOUS BALANCE   [arrears_amount]
+----------------------------------------------------------------
+  English:
+    - Arrears   (Adani, BEST, MSEDCL)
+    - Previous Outstanding   (Adani)
+    - Previous Balance   (Adani, Tata)
+    - Net Previous Balance   (Adani)
+    - Net Previous Balance (C)   (Adani)
+    - Net prevlaus balance (C)   (Adani)
+    - NET PREV   (Adani)
+    - Net Arrears   (BEST)
+    - Past Dues   (BEST, Tata)
+    - Net Arrears (C)   (BEST)
+    - Principal Arrears   (MSEDCL)
+    - Principle Arrears   (MSEDCL)
+    - Outstanding Amount   (Tata)
+  Marathi:
+    - निव्वळ बाकी   (BEST, MSEDCL)
+    - निव्वळ बाकी(क)   (BEST)
+    - मागील थकबाकी   (BEST, MSEDCL)
+    - निव्वळ थकबाकी   (BEST, MSEDCL)
+    - एकूण थकबाकी   (BEST, MSEDCL)
+    - एकूण थकबाकी/जमा   (MSEDCL)
+
+----------------------------------------------------------------
+26. NET PAYABLE (TOTAL AMOUNT)   [total_payable_amount]
+----------------------------------------------------------------
+  English:
+    - Total Amount Payable   (Adani, Tata)
+    - Net Payable   (Adani)
+    - Total Payable   (Adani)
+    - Payable Amount   (Adani)   [own supplier only]
+    - Round Sum Payable with this Bill   (Adani)
+    - Due Amount   (Adani)   [own supplier only]
+    - Your bill amount payable   (Adani)
+    - Round sum payable   (Adani)
+    - Amount Payable   (BEST)
+    - Total Bill Amount (Rounded)   (BEST, MSEDCL)
+    - Bill Amount Before Due Date   (BEST)
+    - BilAmount Before Due Date   (BEST)
+    - Bill Amount   (BEST)
+    - Grand Total   (BEST)
+    - Net Bill Amount   (MSEDCL)
+    - Total Bill (Rounded)   (MSEDCL)
+    - Total Bill Amount Payable   (MSEDCL)
+    - Before PPD   (MSEDCL)
+    - Net Amount Payable   (Tata)
+    - Total Amount Before Due Date   (Tata)
+  Marathi:
+    - देयक देय रक्कम   (BEST)
+    - देयकाची एकूण रक्कम   (BEST)
+    - देयक रक्कम   (BEST, MSEDCL)
+    - एकूण देय रक्कम   (BEST, MSEDCL)
+    - निव्वळ देय रक्कम   (BEST, MSEDCL)
+    - देय दिनांका पूर्वी रक्कम   (BEST)
+    - देयकाची रक्कम   (BEST)
+    - देपकाची रककम   (BEST)
+    - पूर्णांक देयक   (MSEDCL)
+    - पूर्णांक देयक(रु.)   (MSEDCL)
+
+----------------------------------------------------------------
+27. PROMPT PAYMENT DISCOUNT   [prompt_payment_discount_amount]
+----------------------------------------------------------------
+  English:
+    - Prompt Payment Discount   (Adani, BEST, MSEDCL, Tata)
+    - (after discount of Rs   (Adani)
+    - Prompt Payment Rebate   (BEST)
+    - Early Payment Rebate   (Tata)
+    - Discount (if paid on   (Tata)
+  Marathi:
+    - तत्पर प्रदान सूट   (BEST, MSEDCL)
+    - तत्पर देयक भरणा   (BEST, MSEDCL)
+    - तत्पर भरणा सूट   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+28. CONSUMER NAME   [consumer_name]
+----------------------------------------------------------------
+  English:
+    - Consumer Name   (Adani, BEST, MSEDCL, Tata)
+  Marathi:
+    - ग्राहकाचे नाव   (BEST, MSEDCL)
+  Also read on ANY supplier's bill when the row STARTS with the label and a colon
+  (rule in src/domain/ocr/extract.ts):
+    - Name:             - Consumer Name:      - Customer Name:
+    - Name of Consumer: - Consumer:           - Supply to:
+    - Premises:         - ग्राहकाचे नाव:      - नाव:
+  The consumer number printed after the name on the same row is cut off.
+  Not read: "Father's Name", "Name of Sub-division", "Consumer No:".
+
+----------------------------------------------------------------
+29. CONSUMER ADDRESS   [consumer_address]
+----------------------------------------------------------------
+  English:
+    - Consumer Address   (Adani, BEST, MSEDCL, Tata)
+    - Billing Address   (Adani, BEST, MSEDCL, Tata)
+    - Supply Address   (Adani, BEST, MSEDCL, Tata)
+    - Address   (Adani, BEST, MSEDCL, Tata)
+    - Power Supply Address   (BEST)
+    - Adresss   (MSEDCL)
+  Marathi:
+    - पत्ता   (BEST, MSEDCL)
+    - देयक पाठविण्याचा पत्ता   (BEST, MSEDCL)
+    - ग्राहकाचा पत्ता   (BEST, MSEDCL)
+    - पुरवठा पत्ता   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+30. CONNECTED LOAD (kW)   [connected_load_kw]
+----------------------------------------------------------------
+  English:
+    - Connected Load (kW)   (Adani, BEST, Tata)
+    - Connected load in KW   (BEST)
+    - Connected Load   (MSEDCL, Tata)
+  Marathi:
+    - जोडलेला भार   (BEST, MSEDCL)
+    - जोड भार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+31. BILLED DEMAND (kVA)   [billed_demand_kva]
+----------------------------------------------------------------
+  English:
+    - Billed Demand (kVA)   (Adani, BEST, MSEDCL, Tata)
+    - Billing Demand in KVA   (BEST)
+    - Billed Demand   (MSEDCL)
+    - Billing Demand   (MSEDCL)
+    - BMD(kVA)   (Tata)
+  Marathi:
+    - आकारलेली मागणी   (BEST, MSEDCL)
+    - देयक मागणी   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+32. UNITS (RkVAh)   [energy_rkvah]
+----------------------------------------------------------------
+  English:
+    - Units (RkVAh)   (Adani)
+    - Reactive Energy Consumption Lag   (Adani)
+    - RkVAh   (BEST, MSEDCL, Tata)
+    - RKVAH (LAG)   (MSEDCL, Tata)
+    - Total RkVAh   (Tata)
+
+----------------------------------------------------------------
+33. LOAD FACTOR (%)   [load_factor_pct]
+----------------------------------------------------------------
+  English:
+    - Load Factor   (Adani, BEST, MSEDCL, Tata)
+    - L.F.   (MSEDCL)   [own supplier only]
+  Marathi:
+    - भार घटक   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+34. TIME-OF-DAY (TOD) CHARGE   [tod_charge_amount]
+----------------------------------------------------------------
+  English:
+    - TOD Charges   (Adani, BEST, MSEDCL, Tata)
+    - TOD Tariff EC   (MSEDCL)
+    - TOD Tariff Charges   (MSEDCL)
+  Marathi:
+    - टी.ओ.डी. आकार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+35. DELAYED PAYMENT CHARGE   [delayed_payment_charge_amount]
+----------------------------------------------------------------
+  English:
+    - Delayed Payment Charges   (Adani, BEST, MSEDCL, Tata)
+    - Delayed payment charge on previous month's bill   (Adani)
+    - Delayed Payment Charge (DPC) levied   (Adani)
+    - Delayed Payment Charge   (Adani)
+    - DPC   (BEST)   [own supplier only]
+  Marathi:
+    - विलंब आकार   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+36. INTEREST   [interest_amount]
+----------------------------------------------------------------
+  English:
+    - Interest Charges   (Adani, BEST, MSEDCL)
+    - Interest on Arrears   (Adani, BEST, Tata)
+    - Interest charged on arrears   (Adani, BEST)
+    - Intrest on Arrears   (BEST)
+    - Current Interest   (MSEDCL)
+    - Interest   (Tata)   [own supplier only]
+  Marathi:
+    - थकबाकीवरील व्याज   (BEST, MSEDCL)
+    - व्याज   (MSEDCL)
+
+----------------------------------------------------------------
+37. CURRENT BILL AMOUNT   [current_bill_amount]
+----------------------------------------------------------------
+  English:
+    - Current Month Bill   (Adani)
+    - Current Bill Amount   (Adani, MSEDCL, Tata)
+    - Current month's bill amount   (Adani, BEST)
+    - Currentt month bill amt   (Adani)
+    - Total Current Month charges (A+ B)   (BEST)
+    - Current Months Bill Amount (A)   (BEST)
+    - Current Bill   (MSEDCL)
+    - TOTAL CURRENT BILL   (MSEDCL)
+    - TOTAL CURRENT BILL AS PER TARIFF   (MSEDCL)
+    - Current BillI Amount   (Tata)
+    - Current BilI Amount   (Tata)
+  Marathi:
+    - चालू देयक रक्कम   (BEST, MSEDCL)
+    - चालू देयकाची रक्कम   (BEST)
+    - चालू वीज देयक   (BEST, MSEDCL)
+    - चाल देयकाची रक्कम   (BEST)
+    - चालू वीज देयक(रु.)   (MSEDCL)
+
+----------------------------------------------------------------
+38. AMOUNT BY DISCOUNT DATE   [discount_date_payable_amount]
+----------------------------------------------------------------
+  English:
+    - Prompt Payment Amount   (Adani, BEST, MSEDCL)
+    - Round sum payable by discount date   (Adani)
+    - Discounted amount(Round sum)   (Adani)
+    - Discounted amount   (Adani, MSEDCL)
+    - After PPD   (MSEDCL)
+    - Early Payment Amount   (Tata)
+    - Amount By Discount Date   (Tata)
+    - Amt by Disc Dt   (Tata)
+  Marathi:
+    - तत्पर भरणा रक्कम   (BEST, MSEDCL)
+
+----------------------------------------------------------------
+39. AMOUNT AFTER DUE DATE   [after_due_date_payable_amount]
+----------------------------------------------------------------
+  English:
+    - Late Payment Amount   (Adani, BEST, MSEDCL, Tata)
+    - after due date(Round sum):   (Adani)
+    - Amount after due date(Round sum)   (Adani)
+    - Round sum payable after due date   (Adani)
+    - After due date   (Adani)
+    - Roundsum payable between   (Adani)
+    - Bill Amount After Due Date   (BEST)
+    - Amount payable after due date   (BEST)
+    - Late Payable Amount   (MSEDCL)
+    - After this date   (MSEDCL)
+    - IF PAID AFTER   (MSEDCL)
+    - Amount After Due Date   (Tata)
+    - Amt After Due Dt   (Tata)
+  Marathi:
+    - देय दिनांकानंतर रक्कम   (BEST, MSEDCL)
+    - या तारखे नंतर   (MSEDCL)
+
+----------------------------------------------------------------
+Not read as labels on purpose (see each supplier's `ignore` list and `patterns` in templates.ts):
+  BEST 'Current Bill Amount' (A+B; the bill amount is 'Current Months Bill Amount (A)'),
+  MSEDCL 'DPC' (charged only if paid late), Tata 'Billed Units' (kVAh on HT bills),
+  and the Marathi payment-slip sentences ('या तारखे पर्यंत / नंतर भरल्यास'), read by patterns.

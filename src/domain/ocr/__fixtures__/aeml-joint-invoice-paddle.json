@@ -1,0 +1,1505 @@
+{
+"_note": "PP-OCRv5 (E2E OCR service, 2026-11-19) output of the AEML street-light joint invoice, page 1. Account and bill numbers masked.",
+"page1": [
+{
+"text": "adani l electricity",
+"conf": 0.8884,
+"box": [
+72,
+42,
+527,
+114
+]
+},
+{
+"text": "\u4e1a",
+"conf": 0.0971,
+"box": [
+51,
+62,
+14,
+12
+]
+},
+{
+"text": "[BILL OF SUPPLY]",
+"conf": 0.9782,
+"box": [
+611,
+75,
+239,
+31
+]
+},
+{
+"text": "BilMonth :APR-26",
+"conf": 0.8873,
+"box": [
+1051,
+166,
+256,
+30
+]
+},
+{
+"text": "x",
+"conf": 0.2139,
+"box": [
+1340,
+172,
+15,
+12
+]
+},
+{
+"text": "xulaxt",
+"conf": 0.4617,
+"box": [
+1444,
+175,
+32,
+19
+]
+},
+{
+"text": "Your bil amount payable",
+"conf": 0.914,
+"box": [
+1050,
+199,
+311,
+35
+]
+},
+{
+"text": "32",
+"conf": 0.2677,
+"box": [
+1412,
+190,
+52,
+25
+]
+},
+{
+"text": "1",
+"conf": 0.066,
+"box": [
+1466,
+208,
+5,
+5
+]
+},
+{
+"text": "Your Joint lnvoice",
+"conf": 0.9705,
+"box": [
+78,
+233,
+292,
+37
+]
+},
+{
+"text": "0",
+"conf": 0.1526,
+"box": [
+1473,
+225,
+11,
+7
+]
+},
+{
+"text": "Account No.: 259999203",
+"conf": 0.9726,
+"box": [
+632,
+238,
+308,
+32
+]
+},
+{
+"text": "(roundsum)Rs.18918,780.00",
+"conf": 0.916,
+"box": [
+1050,
+234,
+407,
+36
+]
+},
+{
+"text": "\u5927",
+"conf": 0.1672,
+"box": [
+1456,
+242,
+13,
+9
+]
+},
+{
+"text": "BiI No.:10009999369",
+"conf": 0.9478,
+"box": [
+632,
+275,
+282,
+27
+]
+},
+{
+"text": "DueBy06.06.2026",
+"conf": 0.9577,
+"box": [
+1051,
+274,
+299,
+34
+]
+},
+{
+"text": "1700099990",
+"conf": 0.9167,
+"box": [
+600,
+317,
+295,
+63
+]
+},
+{
+"text": "A",
+"conf": 0.1518,
+"box": [
+1461,
+322,
+13,
+8
+]
+},
+{
+"text": "Name",
+"conf": 0.9992,
+"box": [
+74,
+355,
+83,
+32
+]
+},
+{
+"text": ":THE ASST. ENG.L'WARD",
+"conf": 0.943,
+"box": [
+232,
+357,
+360,
+29
+]
+},
+{
+"text": "ncludingDPCofRs129,750.66)",
+"conf": 0.932,
+"box": [
+1044,
+360,
+436,
+43
+]
+},
+{
+"text": "Address",
+"conf": 0.998,
+"box": [
+74,
+388,
+111,
+32
+]
+},
+{
+"text": ": M.C.G.B MUN.MARKET BLDBLOCK REMOVEL",
+"conf": 0.9566,
+"box": [
+230,
+388,
+767,
+37
+]
+},
+{
+"text": "By discountdate:23.05.2026",
+"conf": 0.932,
+"box": [
+1051,
+399,
+384,
+35
+]
+},
+{
+"text": "CST RD",
+"conf": 0.9149,
+"box": [
+248,
+421,
+111,
+32
+]
+},
+{
+"text": "For PAYMENT",
+"conf": 0.9793,
+"box": [
+696,
+423,
+301,
+40
+]
+},
+{
+"text": "Rs 18,902,550.00",
+"conf": 0.9275,
+"box": [
+1237,
+438,
+241,
+31
+]
+},
+{
+"text": "KURLA",
+"conf": 0.9971,
+"box": [
+250,
+457,
+99,
+28
+]
+},
+{
+"text": "(afterdiscountofRs16230.4\uff09",
+"conf": 0.925,
+"box": [
+1054,
+474,
+379,
+31
+]
+},
+{
+"text": "MUMBAI400070",
+"conf": 0.992,
+"box": [
+252,
+491,
+212,
+28
+]
+},
+{
+"text": "AOL/Dy. C.A. Exp",
+"conf": 0.8188,
+"box": [
+696,
+530,
+296,
+40
+]
+},
+{
+"text": "PAN No: AAALM0042L",
+"conf": 0.9467,
+"box": [
+80,
+558,
+294,
+26
+]
+},
+{
+"text": "* Refers only to current bil amount, prevlous due is",
+"conf": 0.9566,
+"box": [
+1044,
+581,
+389,
+28
+]
+},
+{
+"text": "Supply type: STREET LIGHT",
+"conf": 0.9575,
+"box": [
+78,
+589,
+360,
+31
+]
+},
+{
+"text": "payable immediately",
+"conf": 0.9871,
+"box": [
+1062,
+603,
+156,
+17
+]
+},
+{
+"text": "#Payable until one mionth after due date, thereafter",
+"conf": 0.9515,
+"box": [
+1042,
+613,
+394,
+28
+]
+},
+{
+"text": "interest applicable as per MERC tariff order.",
+"conf": 0.9541,
+"box": [
+1060,
+630,
+333,
+27
+]
+},
+{
+"text": "How Your bill was calculated",
+"conf": 0.9463,
+"box": [
+77,
+643,
+428,
+33
+]
+},
+{
+"text": "Total Contracts",
+"conf": 0.9521,
+"box": [
+83,
+712,
+187,
+27
+]
+},
+{
+"text": "Total unitsconsumed",
+"conf": 0.9489,
+"box": [
+273,
+715,
+243,
+25
+]
+},
+{
+"text": "Currentt month bil amt (Rs)Netother charges(Rs.)",
+"conf": 0.9159,
+"box": [
+514,
+710,
+560,
+35
+]
+},
+{
+"text": "Net.previous balance (Rs.)",
+"conf": 0.9477,
+"box": [
+1086,
+714,
+270,
+29
+]
+},
+{
+"text": "227",
+"conf": 0.9988,
+"box": [
+90,
+757,
+56,
+36
+]
+},
+{
+"text": "191,569.",
+"conf": 0.9939,
+"box": [
+289,
+757,
+119,
+39
+]
+},
+{
+"text": "1,691,893.06",
+"conf": 0.9911,
+"box": [
+561,
+762,
+164,
+31
+]
+},
+{
+"text": "9,046,679.17",
+"conf": 0.9967,
+"box": [
+821,
+762,
+165,
+31
+]
+},
+{
+"text": "8,180,211.66",
+"conf": 0.9969,
+"box": [
+1116,
+763,
+165,
+31
+]
+},
+{
+"text": "Suppty",
+"conf": 0.915,
+"box": [
+1499,
+775,
+91,
+43
+]
+},
+{
+"text": "Details of your bil-Electrical Energy-HSN Code-27160000, Rafe",
+"conf": 0.9438,
+"box": [
+80,
+813,
+673,
+29
+]
+},
+{
+"text": "Rs.Ps.",
+"conf": 0.852,
+"box": [
+898,
+815,
+103,
+28
+]
+},
+{
+"text": "rified that the within mentioned.nm.n",
+"conf": 0.8566,
+"box": [
+1028,
+823,
+474,
+37
+]
+},
+{
+"text": "Fixed/Demand Charge",
+"conf": 0.989,
+"box": [
+80,
+851,
+226,
+28
+]
+},
+{
+"text": "107,714.17",
+"conf": 0.9937,
+"box": [
+887,
+853,
+107,
+27
+]
+},
+{
+"text": "work",
+"conf": 0.9226,
+"box": [
+1518,
+844,
+72,
+33
+]
+},
+{
+"text": "Energy Charge",
+"conf": 0.9715,
+"box": [
+78,
+880,
+155,
+26
+]
+},
+{
+"text": "1,078,534.77",
+"conf": 0.9577,
+"box": [
+872,
+883,
+120,
+23
+]
+},
+{
+"text": "received ef approved quality",
+"conf": 0.9647,
+"box": [
+1183,
+876,
+360,
+40
+]
+},
+{
+"text": "Wheeling Charge",
+"conf": 0.9839,
+"box": [
+78,
+906,
+178,
+28
+]
+},
+{
+"text": "436,794.22",
+"conf": 0.9868,
+"box": [
+886,
+912,
+107,
+21
+]
+},
+{
+"text": "is baen..",
+"conf": 0.5819,
+"box": [
+1003,
+921,
+187,
+32
+]
+},
+{
+"text": "Regulatory Asset Charge##",
+"conf": 0.9396,
+"box": [
+81,
+936,
+281,
+23
+]
+},
+{
+"text": "0.00",
+"conf": 0.9937,
+"box": [
+945,
+936,
+49,
+26
+]
+},
+{
+"text": "Fuel Adiustment Charge (FAC)",
+"conf": 0.9241,
+"box": [
+78,
+961,
+311,
+26
+]
+},
+{
+"text": "0.00",
+"conf": 0.9981,
+"box": [
+946,
+966,
+47,
+23
+]
+},
+{
+"text": "TOD 09 to 12 Hrs Energy Charge",
+"conf": 0.9248,
+"box": [
+78,
+989,
+335,
+26
+]
+},
+{
+"text": "Exacuiea in catisfactory manner",
+"conf": 0.8644,
+"box": [
+1108,
+970,
+377,
+37
+]
+},
+{
+"text": "0.00",
+"conf": 0.9985,
+"box": [
+945,
+993,
+48,
+23
+]
+},
+{
+"text": "TOD 18 to 22 HrsEnergy Charge",
+"conf": 0.924,
+"box": [
+78,
+1015,
+334,
+28
+]
+},
+{
+"text": "0.00",
+"conf": 0.9968,
+"box": [
+944,
+1018,
+49,
+26
+]
+},
+{
+"text": "Tiat the rate chargod are as per contract/agreed",
+"conf": 0.9191,
+"box": [
+1006,
+996,
+587,
+44
+]
+},
+{
+"text": "OD 22 to 06 HrsEnergy Charge",
+"conf": 0.9068,
+"box": [
+78,
+1044,
+333,
+25
+]
+},
+{
+"text": "0.00",
+"conf": 0.9986,
+"box": [
+942,
+1048,
+47,
+23
+]
+},
+{
+"text": "upon fair and reasoneble and that the amcunt",
+"conf": 0.9231,
+"box": [
+1007,
+1026,
+551,
+45
+]
+},
+{
+"text": "Misc Charges/PowerFactor (Surcharge/lncentive)",
+"conf": 0.966,
+"box": [
+77,
+1072,
+500,
+25
+]
+},
+{
+"text": "0.00",
+"conf": 0.9968,
+"box": [
+945,
+1076,
+47,
+22
+]
+},
+{
+"text": "103.0.6",
+"conf": 0.5379,
+"box": [
+1313,
+1079,
+312,
+41
+]
+},
+{
+"text": "Government Electricity Duty (excl. 0 exempted units)",
+"conf": 0.9608,
+"box": [
+78,
+1098,
+530,
+26
+]
+},
+{
+"text": "0.00",
+"conf": 0.9987,
+"box": [
+945,
+1103,
+49,
+23
+]
+},
+{
+"text": "Mah. Govt. tax on Sale of Electricity",
+"conf": 0.9651,
+"box": [
+77,
+1126,
+360,
+26
+]
+},
+{
+"text": "35.94 p/unit",
+"conf": 0.9825,
+"box": [
+664,
+1129,
+127,
+24
+]
+},
+{
+"text": "68,849.90",
+"conf": 0.9673,
+"box": [
+899,
+1131,
+94,
+21
+]
+},
+{
+"text": "The claim is nci praviousiy certified for",
+"conf": 0.9326,
+"box": [
+1006,
+1117,
+468,
+40
+]
+},
+{
+"text": "Current month's bill amount(A)",
+"conf": 0.928,
+"box": [
+78,
+1153,
+313,
+25
+]
+},
+{
+"text": "Others",
+"conf": 0.9862,
+"box": [
+75,
+1179,
+75,
+27
+]
+},
+{
+"text": "8,688,152.61",
+"conf": 0.9808,
+"box": [
+866,
+1182,
+133,
+26
+]
+},
+{
+"text": "M",
+"conf": 0.5262,
+"box": [
+1140,
+1174,
+113,
+54
+]
+},
+{
+"text": "Diaital Payment Discount",
+"conf": 0.9,
+"box": [
+80,
+1210,
+250,
+20
+]
+},
+{
+"text": "500.00-",
+"conf": 0.9841,
+"box": [
+863,
+1207,
+129,
+29
+]
+},
+{
+"text": "Delayed Payment Charge on previous month's bill",
+"conf": 0.9774,
+"box": [
+78,
+1236,
+498,
+26
+]
+},
+{
+"text": "134,355.45",
+"conf": 0.9768,
+"box": [
+889,
+1240,
+103,
+21
+]
+},
+{
+"text": "AOIAEWN.LTAE MaNtLIMOH LIACL Ward",
+"conf": 0.7368,
+"box": [
+1075,
+1226,
+518,
+49
+]
+},
+{
+"text": "Interest charqed on arrears",
+"conf": 0.9407,
+"box": [
+79,
+1264,
+272,
+23
+]
+},
+{
+"text": "224,671.11",
+"conf": 0.9954,
+"box": [
+885,
+1268,
+107,
+21
+]
+},
+{
+"text": "Adiustments",
+"conf": 0.9872,
+"box": [
+78,
+1291,
+127,
+23
+]
+},
+{
+"text": "0.00",
+"conf": 0.998,
+"box": [
+945,
+1294,
+48,
+23
+]
+},
+{
+"text": "Net Other Charges in Current Month (B)",
+"conf": 0.9278,
+"box": [
+78,
+1318,
+398,
+26
+]
+},
+{
+"text": "9.046.679.17",
+"conf": 0.9264,
+"box": [
+869,
+1321,
+123,
+21
+]
+},
+{
+"text": "BillDate:16.05.2026",
+"conf": 0.9841,
+"box": [
+1086,
+1321,
+308,
+27
+]
+},
+{
+"text": "Total CurrentMonth charges (A+B)",
+"conf": 0.9573,
+"box": [
+79,
+1346,
+350,
+25
+]
+},
+{
+"text": "10,738,572.23",
+"conf": 0.9544,
+"box": [
+862,
+1350,
+130,
+21
+]
+},
+{
+"text": "\u4e0e",
+"conf": 0.0747,
+"box": [
+1014,
+1347,
+33,
+25
+]
+},
+{
+"text": "Previous month's bill amount ~",
+"conf": 0.9567,
+"box": [
+80,
+1374,
+310,
+23
+]
+},
+{
+"text": "67,561,308.66",
+"conf": 0.9278,
+"box": [
+859,
+1377,
+134,
+20
+]
+},
+{
+"text": "Paymentreceived up to 14.05.2026",
+"conf": 0.9559,
+"box": [
+81,
+1403,
+351,
+20
+]
+},
+{
+"text": "59,381,097.00",
+"conf": 0.9906,
+"box": [
+859,
+1405,
+134,
+21
+]
+},
+{
+"text": "Prompt Payment Discount",
+"conf": 0.9759,
+"box": [
+81,
+1429,
+268,
+23
+]
+},
+{
+"text": "0.00",
+"conf": 0.9981,
+"box": [
+944,
+1431,
+48,
+23
+]
+},
+{
+"text": "RD NERURKAR",
+"conf": 0.9522,
+"box": [
+1235,
+1427,
+285,
+23
+]
+},
+{
+"text": "NetPrevious Balance(C)",
+"conf": 0.9657,
+"box": [
+80,
+1456,
+247,
+22
+]
+},
+{
+"text": "8,180,211.66",
+"conf": 0.9901,
+"box": [
+863,
+1460,
+125,
+21
+]
+},
+{
+"text": "Division Head",
+"conf": 0.9456,
+"box": [
+1234,
+1457,
+167,
+20
+]
+},
+{
+"text": "Total BillAmount(A+B+C)",
+"conf": 0.9528,
+"box": [
+81,
+1482,
+263,
+25
+]
+},
+{
+"text": "18,918,783.89",
+"conf": 0.9533,
+"box": [
+855,
+1483,
+133,
+26
+]
+},
+{
+"text": "(PowaiDivision)",
+"conf": 0.9436,
+"box": [
+1234,
+1477,
+187,
+21
+]
+},
+{
+"text": "Amount Deferred",
+"conf": 0.9704,
+"box": [
+83,
+1512,
+167,
+21
+]
+},
+{
+"text": "0.00",
+"conf": 0.9974,
+"box": [
+944,
+1512,
+49,
+26
+]
+},
+{
+"text": "1691.893.06",
+"conf": 0.9609,
+"box": [
+1307,
+1526,
+310,
+41
+]
+},
+{
+"text": "Roundsum payable with this bill by 06.06.2026",
+"conf": 0.9821,
+"box": [
+79,
+1538,
+469,
+23
+]
+},
+{
+"text": "18,918,780.00",
+"conf": 0.9928,
+"box": [
+860,
+1542,
+133,
+21
+]
+},
+{
+"text": "Delayed payment charges payable after due date",
+"conf": 0.9864,
+"box": [
+78,
+1564,
+490,
+26
+]
+},
+{
+"text": "129,750.66",
+"conf": 0.9815,
+"box": [
+888,
+1569,
+105,
+21
+]
+},
+{
+"text": "8688152.",
+"conf": 0.8348,
+"box": [
+1314,
+1561,
+229,
+37
+]
+},
+{
+"text": "Total bill amount with DPC",
+"conf": 0.972,
+"box": [
+81,
+1592,
+264,
+23
+]
+},
+{
+"text": "19,048,534.55",
+"conf": 0.9935,
+"box": [
+860,
+1596,
+133,
+21
+]
+},
+{
+"text": "Roundsum payable between 07.06.2026 to 06.07.2026",
+"conf": 0.9834,
+"box": [
+78,
+1619,
+559,
+26
+]
+},
+{
+"text": "19,048,530.00",
+"conf": 0.9858,
+"box": [
+859,
+1620,
+134,
+27
+]
+},
+{
+"text": "Your Security Deposit (SD) with us",
+"conf": 0.9369,
+"box": [
+77,
+1646,
+349,
+26
+]
+},
+{
+"text": "10738572+23",
+"conf": 0.922,
+"box": [
+1261,
+1614,
+379,
+91
+]
+},
+{
+"text": "0.00",
+"conf": 0.9969,
+"box": [
+945,
+1651,
+48,
+23
+]
+},
+{
+"text": "Consolidated stamp duty paid by order no. MudrankLOA/ENF-2/CSD/4/2024 Validity Period Dt. 01/02/2024 to Dt. 31/03/2025 /",
+"conf": 0.9711,
+"box": [
+77,
+1672,
+951,
+23
+]
+},
+{
+"text": "OW 1018 DT.25/01/2024. GRNNO MH013430966202324E, DT 04/01/2024,SBI/ DEFACENO 007510817202324, DEFACE",
+"conf": 0.957,
+"box": [
+76,
+1687,
+953,
+25
+]
+},
+{
+"text": "DT 19/01/2024",
+"conf": 0.9828,
+"box": [
+78,
+1704,
+115,
+20
+]
+},
+{
+"text": "Please pay this bill by Online / RTGS / NEFT / Cheque or Demand Draft.",
+"conf": 0.9452,
+"box": [
+76,
+1720,
+725,
+29
+]
+},
+{
+"text": "103,80,046.c",
+"conf": 0.889,
+"box": [
+1290,
+1697,
+343,
+63
+]
+},
+{
+"text": "*Please refer Tax Invoice",
+"conf": 0.9707,
+"box": [
+77,
+1748,
+253,
+28
+]
+},
+{
+"text": "Registered Office Address:",
+"conf": 0.954,
+"box": [
+76,
+1773,
+279,
+26
+]
+},
+{
+"text": "ADANI ELECTRICiTY MUMBAI LTD Adani Corporate House, Shantigram, Near Vaishno Devi Circle, S. G. Highway, Khodiyar, Ahmedabad,",
+"conf": 0.9652,
+"box": [
+76,
+1795,
+1399,
+31
+]
+},
+{
+"text": "Gujarat382421 CIN:U74999GJ2008PLC107256PAN No.: AADCD0086F GSTNO: 27AADCD0086F1ZW",
+"conf": 0.9654,
+"box": [
+78,
+1819,
+1048,
+28
+]
+},
+{
+"text": "2",
+"conf": 0.3274,
+"box": [
+1607,
+1866,
+22,
+26
+]
+},
+{
+"text": "Payment Slip",
+"conf": 0.9847,
+"box": [
+37,
+1921,
+167,
+37
+]
+},
+{
+"text": "If you are paying your bill by cheque Kindly issue an account payee cheque and make it payable to 'ADANI ELECTRICITY MUMBAI LTD. Ac No.",
+"conf": 0.9621,
+"box": [
+34,
+1949,
+1447,
+34
+]
+},
+{
+"text": "259999203'",
+"conf": 0.9754,
+"box": [
+39,
+1976,
+117,
+21
+]
+},
+{
+"text": "When sending by mail or depositing it in the box please attach the payment slip. Please remember not to staple your cheque to the payment slip.",
+"conf": 0.9807,
+"box": [
+36,
+1998,
+1462,
+32
+]
+},
+{
+"text": "Postdated cheques will not be receipted across the counter.",
+"conf": 0.9797,
+"box": [
+38,
+2023,
+595,
+27
+]
+},
+{
+"text": "0259999203918918780060620261904853031890255023052026",
+"conf": 0.9995,
+"box": [
+87,
+2141,
+648,
+26
+]
+},
+{
+"text": "APR-26.259999203/35",
+"conf": 0.9908,
+"box": [
+41,
+2166,
+226,
+20
+]
+},
+{
+"text": "Round sum payable :18,918,780.00",
+"conf": 0.9866,
+"box": [
+42,
+2189,
+324,
+25
+]
+},
+{
+"text": "Discounted amount(Round sum): 18,902,550.00Amount after due date(Round sum): 19,048,530.00",
+"conf": 0.9665,
+"box": [
+516,
+2191,
+955,
+26
+]
+},
+{
+"text": "Due date:06.06.2026",
+"conf": 0.992,
+"box": [
+44,
+2223,
+190,
+21
+]
+},
+{
+"text": "Discountdate:23.05.2026",
+"conf": 0.994,
+"box": [
+519,
+2224,
+233,
+21
+]
+}
+]
+}

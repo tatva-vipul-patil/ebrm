@@ -1,0 +1,26 @@
+{
+  "name": "ebrm-ocr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EBRM electricity-bill OCR: PaddleOCR service plus the TypeScript pipeline that reads bill fields",
+  "scripts": {
+    "test": "vitest run",
+    "labels:doc": "tsx scripts/labels-doc.ts",
+    "typecheck": "tsc --noEmit",
+    "extract": "tsx scripts/extract.ts",
+    "ui": "tsx scripts/ui-server.ts",
+    "test:ocr": "node scripts/test-ocr.mjs",
+    "ocr:docker": "node scripts/ocr-docker.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.2.12",
+    "sharp": "^0.35.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.0.2"
+  }
+}

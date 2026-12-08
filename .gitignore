@@ -1,0 +1,11 @@
+node_modules/
+.ocr-work/
+out/
+*.log
+.env
+.env.*
+# Real bills never go in this repo (personal data). Keep them outside the repo or in bills/ locally.
+bills/
+
+ui-data/
+ocr-service/.venv/

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> @vipul.space</title>
+<style>
+  :root { --b:#e5e7eb; --muted:#6b7280; --acc:#2563eb; --A:#16a34a; --B:#d97706; --C:#dc2626; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.4 system-ui, "Segoe UI", sans-serif; color:#111; background:var(--bg); }
+  header { display:flex; gap:10px; align-items:center; padding:8px 14px; background:#fff; border-bottom:1px solid var(--b); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 10px 0 0; }
+  button, select, input { font:inherit; }
+  button { padding:5px 11px; border:1px solid var(--b); background:#fff; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button:disabled { opacity:.5; cursor:default; }
+  #drop { border:2px dashed #cbd5e1; border-radius:8px; padding:5px 12px; color:var(--muted); cursor:pointer; }
+  #drop.over { border-color:var(--acc); color:var(--acc); }
+  #msg { padding:5px 14px; color:var(--muted); min-height:26px; }
+  #msg.err { color:var(--C); font-weight:600; }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 10px 10px; height:calc(100vh - 82px); }
+  .panel { background:#fff; border:1px solid var(--b); border-radius:8px; overflow:auto; position:relative; }
+  .bar { display:flex; gap:8px; align-items:center; padding:7px 9px; border-bottom:1px solid var(--b); position:sticky; top:0; background:#fff; z-index:5; flex-wrap:wrap; }
+  .viewer { position:relative; }
+  .viewer img { width:100%; display:block; }
+  .viewer svg { position:absolute; inset:0; width:100%; height:100%; }
+  .viewer rect { fill:transparent; stroke-width:3; cursor:pointer; vector-effect:non-scaling-stroke; }
+  .viewer rect.gA { stroke:var(--A); } .viewer rect.gB { stroke:var(--B); } .viewer rect.gC { stroke:var(--C); fill:rgba(220,38,38,.08); }
+  .viewer rect.word { stroke:#94a3b8; stroke-width:1; stroke-dasharray:3 2; cursor:default; }
+  .viewer rect.sel { stroke:var(--acc); stroke-width:4; fill:rgba(37,99,235,.12); }
+  .grade { font-weight:700; font-size:16px; padding:1px 10px; border-radius:6px; color:#fff; }
+  .bg-A { background:var(--A); } .bg-B { background:var(--B); } .bg-C { background:var(--C); }
+  .pill { font-weight:700; font-size:11px; padding:1px 6px; border-radius:4px; color:#fff; }
+  .tab.on { background:#111; color:#fff; border-color:#111; }
+  table { width:100%; border-collapse:collapse; }
+  th { position:sticky; top:41px; background:#f9fafb; z-index:4; font-weight:600; }
+  td, th { padding:4px 6px; border-bottom:1px solid var(--b); text-align:left; vertical-align:middle; }
+  td input { width:100%; padding:3px 6px; border:1px solid var(--b); border-radius:4px; font:inherit; }
+  tr.missing td input { background:#fef2f2; border-color:#fecaca; }
+  tr.na { color:#9ca3af; }
+  tr.sel { background:#eff6ff; }
+  tr.v-ok { background:#f0fdf4; } tr.v-bad { background:#fef2f2; }
+  .vb { padding:2px 7px; margin-right:2px; }
+  .vb.on.ok { background:var(--A); color:#fff; border-color:var(--A); }
+  .vb.on.bad { background:var(--C); color:#fff; border-color:var(--C); }
+  .muted { color:var(--muted); font-size:12px; }
+  .raw { font-family:ui-monospace, Consolas, monospace; font-size:11.5px; color:#374151; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .empty { padding:60px 20px; text-align:center; color:var(--muted); }
+  .checks div { padding:3px 10px; border-bottom:1px solid #f3f4f6; }
+  .o-pass { color:var(--A); font-weight:600; } .o-fail { color:var(--C); font-weight:600; } .o-skip { color:var(--muted); }
+  #textRows tr { cursor:pointer; } #textRows tr:hover { background:#f9fafb; }
+  .lowconf { color:var(--C); }
+  .score { font-weight:600; }
+</style>
+<style>
+  #modelPanel { display:none; gap:14px; flex-wrap:wrap; align-items:center; padding:8px 14px; border-bottom:1px solid #ddd; background:#fafafa; font-size:13px; }
+  #modelPanel.open { display:flex; }
+  #modelPanel fieldset { border:1px solid #ddd; border-radius:6px; padding:4px 10px; display:flex; gap:10px; align-items:center; }
+  #modelPanel legend { font-size:11px; color:#666; }
+  .bench { padding:10px; font-size:13px; }
+  .bench table { margin-bottom:14px; }
+  .bench h4 { margin:12px 0 6px; }
+  .bench .tbl table { border-collapse:collapse; } .bench .tbl td, .bench .tbl th { border:1px solid #ccc; padding:2px 6px; }
+  #fullOut { padding:8px 10px; }
+  #fullOut h4 { margin:14px 0 6px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--b); padding-bottom:3px; }
+  #fullOut pre { margin:0 0 8px; font:12px/1.5 ui-monospace, Consolas, monospace; white-space:pre; overflow-x:auto; }
+  #fullOut .tlabel { font-size:11px; color:var(--acc); font-weight:600; margin-top:6px; }
+  table.ft { width:auto; margin:2px 0 10px; border-collapse:collapse; font-size:12px; }
+  table.ft td { border:1px solid #cbd5e1; padding:2px 6px; vertical-align:top; }
+  table.ft tr:first-child td { background:#f1f5f9; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EBRM OCR · bill check</h1>
+  <label id="drop" title="Drop bills here or click to choose">📄 Drop / choose bills
+    <input type="file" id="files" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff" multiple hidden>
+  </label>
+  <select id="lang" title="Bill language. English skips the Marathi read of page 1 (about half its time). Use Auto for MSEDCL / Marathi bills.">
+    <option value="auto">Language: auto</option>
+    <option value="en">Language: English (faster)</option>
+  </select>
+  <label title="Ignore the PDF's own text and OCR every page. Turn on when Marathi text is missing from a digital PDF: many bills draw the Marathi as shapes, so the PDF text holds only the English. Slower."><input type="checkbox" id="forceOcr"> Force OCR (read Marathi in digital PDFs)</label>
+  <button onclick="$('modelPanel').classList.toggle('open')" title="Choose OCR models, sub-models and device">⚙ Models <span id="modelTag" class="muted"></span></button>
+  <span class="muted">queue <b id="q">0</b></span>
+  <button onclick="nextBill()" id="nextBtn" disabled>Next ▶</button>
+  <span style="margin-left:auto" class="muted" id="engine"></span>
+  <button onclick="saveCheck()" id="saveBtn" class="primary" disabled>Save check</button>
+  <button onclick="downloadJson()" id="dlBtn" disabled>JSON</button>
+</header>
+<div id="modelPanel">
+  <fieldset><legend>Device</legend><select id="m-device"></select></fieldset>
+  <fieldset><legend>Main models</legend>
+    <label>Detection <select id="m-det"></select></label>
+    <label>English recognition <select id="m-rec"></select></label>
+    <span class="muted" id="m-deva"></span>
+  </fieldset>
+  <fieldset id="m-addons"><legend>Sub-models</legend></fieldset>
+  <fieldset><legend>Table</legend><select id="m-table"></select></fieldset>
+  <button onclick="resetModels()">Production defaults</button>
+  <span class="muted" id="m-status">Applies to bills added after a change.</span>
+</div>
+<div id="msg">Choose one or more bills (PDF / image). Each one is read with the same pipeline as EBRM.</div>
+
+<main>
+  <section class="panel">
+    <div class="bar">
+      <select id="pageSel"></select>
+      <label><input type="checkbox" id="showWords"> show every word read</label>
+      <span class="muted" id="src"></span>
+    </div>
+    <div class="viewer" id="viewer"><div class="empty">The bill page appears here with a box on every value found.</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="bar">
+      <span class="grade" id="grade"></span>
+      <span id="summary" class="muted"></span>
+      <span style="margin-left:auto"></span>
+      <button class="tab on" data-tab="fields">Fields</button>
+      <button class="tab" data-tab="checks">Checks</button>
+      <button class="tab" data-tab="text">Text read</button>
+      <button class="tab" data-tab="full" title="Every word of the bill in page layout, tables as tables; copy or download as .txt">Full text</button>
+      <button class="tab" data-tab="compare" title="Read this bill with the mobile and the server models and score both">Compare models</button>
+      <button class="tab" data-tab="stats">Accuracy</button>
+      <button class="tab" data-tab="bench">Benchmark</button>
+    </div>
+
+    <div id="tab-fields">
+      <div class="bar" style="top:41px">
+        <select id="filter">
+          <option value="all">all fields</option>
+          <option value="found">found</option>
+          <option value="missing">not found</option>
+          <option value="C">grade C</option>
+          <option value="unchecked">not checked yet</option>
+          <option value="bad">marked wrong</option>
+        </select>
+        <span class="score" id="score"></span>
+        <span style="margin-left:auto"></span>
+        <button onclick="markRest('ok')" title="Mark every field you did not check as correct">rest ✓</button>
+      </div>
+      <table>
+        <thead><tr><th>Field</th><th style="width:34%">Value (edit if wrong)</th><th>Gr</th><th>Conf</th><th>Read as</th><th>Correct?</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="tab-checks" class="checks" style="display:none"></div>
+    <div id="tab-text" style="display:none">
+      <div class="bar" style="top:41px">
+        <select id="wordSet"></select>
+        <input id="find" placeholder="search the text…" style="flex:1;padding:4px 6px">
+        <button onclick="copyText()">Copy</button>
+      </div>
+      <table><thead><tr><th>Pg</th><th>Line</th><th>Conf</th></tr></thead><tbody id="textRows"></tbody></table>
+    </div>
+    <div id="tab-full" style="display:none">
+      <div class="bar" style="top:41px">
+        <select id="fullSet"></select>
+        <label title="Keep the horizontal spacing of the page (columns line up). Off: words of a row joined with ' | ' between columns."><input type="checkbox" id="fullLayout" checked> keep spacing</label>
+        <span class="muted" id="fullInfo"></span>
+        <span style="margin-left:auto"></span>
+        <button onclick="copyFull()" class="primary">Copy all</button>
+        <button onclick="downloadFull()">Download .txt</button>
+      </div>
+      <div id="fullOut"><div class="empty">Read a bill to see all of its text here.</div></div>
+    </div>
+    <div id="tab-compare" class="bench" style="display:none">
+      <div class="bar" style="top:41px;margin:-10px -10px 10px">
+        <button class="primary" id="cmpBtn" onclick="runCompare()">Compare mobile vs server on this bill</button>
+        <select id="cmpDevice" title="Where the OCR models run"><option value="gpu">GPU</option><option value="cpu">CPU</option></select>
+        <span class="muted" id="cmpStatus"></span>
+        <span style="margin-left:auto"></span>
+        <button onclick="clearCompare()">Clear totals</button>
+      </div>
+      <div id="cmpOut"><p class="muted">Read a bill, then press the button. The bill is read twice by OCR (the PDF's own text ignored): once with the mobile models, once with the server models.
+        On a <b>digital PDF</b> the PDF's own text is exact, so each model is scored against it (words read correctly, fields correct).
+        On a <b>scan</b> there is no exact text, so they are compared by fields found, confidence and how much they agree.</p></div>
+      <div id="cmpTotals"></div>
+    </div>
+    <div id="tab-stats" style="display:none"></div>
+    <div id="tab-bench" class="bench" style="display:none"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const msg = (t, err) => { $("msg").textContent = t; $("msg").className = err ? "err" : ""; };
+const nice = (k) => k.replace(/_/g, " ").replace(/\b(kwh|kvah|rkvah|kva|kw|pf|md|ppd|fac|tod|lf)\b/gi, (m) => m.toUpperCase());
+
+let queue = [], doc = null, pg = 0, sel = null, tab = "fields", timer = null;
+const img = { w: 1, h: 1 };
+
+async function engineInfo() {
+  try {
+    const i = await (await fetch("/api/info")).json();
+    const st = i.local && i.local.status !== "off" ? i.local : null;
+    const ok = i.engine.startsWith("paddleocr") ? (st ? st.status === "ready" : true) : !/unavailable/.test(i.version);
+    $("engine").innerHTML = `OCR: <b>${esc(i.engine)}</b> ` + (st && st.status === "starting"
+      ? `<span style="color:var(--B)">starting… ${esc(st.detail)}</span>`
+      : ok ? `<span style="color:var(--A)">ready</span>` : `<span class="lowconf" title="${esc(st ? st.detail : i.version)}">not available: only PDFs with a text layer can be read</span>`);
+    $("engine").title = st ? st.detail : i.version;
+    if (st && st.status === "starting") setTimeout(engineInfo, 3000);
+  } catch { setTimeout(engineInfo, 5000); }
+}
+engineInfo();
+
+// ---------------------------------------------------------------- models (pickers built from the OCR service's registry)
+const MODEL_KEY = "ebrm.models", RUNS_KEY = "ebrm.benchRuns", MAX_RUNS = 30;
+let registry = null;
+
+async function loadModels() {
+  try {
+    const r = await fetch("/api/models");
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    registry = j;
+  } catch (e) {
+    registry = null;
+    $("m-status").textContent = `Model list unavailable (${e.message}): production models are used.`;
+    $("modelTag").textContent = "(production)";
+    return;
+  }
+  const fill = (id, entries) => { $(id).innerHTML = entries.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); };
+  fill("m-device", registry.devices.map((d) => [d, d === "gpu" ? `GPU · ${registry.gpu.name || "CUDA"}` : "CPU"]));
+  fill("m-det", Object.entries(registry.det).map(([k, m]) => [k, `${k} · ${m}`]));
+  fill("m-rec", Object.entries(registry.rec).map(([k, m]) => [k, `${k} · ${m}`]));
+  fill("m-table", [["", "off"], ...Object.entries(registry.table)]);
+  $("m-deva").textContent = `Marathi: ${registry.deva_rec} (only size available)`;
+  $("m-addons").innerHTML = "<legend>Sub-models</legend>" + Object.entries(registry.addons).map(([k, a]) =>
+    `<label title="${esc(a.help)}"><input type="checkbox" data-addon="${esc(k)}"> ${esc(a.label)}</label>`).join("");
+  if (!registry.gpu.available) {
+    $("m-status").textContent = `GPU not usable (${registry.gpu.reason}). Applies to bills added after a change.`;
+    $("cmpDevice").value = "cpu";
+    $("cmpDevice").querySelector('option[value="gpu"]').disabled = true;
+  }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(MODEL_KEY) || "{}"); } catch { /* ignore a broken entry */ }
+  applyModels({ ...registry.defaults, ...saved });
+  $("modelPanel").querySelectorAll("select, input").forEach((el) => el.onchange = saveModels);
+}
+
+function chosenModels() {
+  if (!registry) return null;
+  const m = { device: $("m-device").value, det: $("m-det").value, rec: $("m-rec").value, table: $("m-table").value };
+  for (const el of $("m-addons").querySelectorAll("input[data-addon]")) m[el.dataset.addon] = el.checked;
+  return m;
+}
+
+function applyModels(m) {
+  const set = (id, v) => { if ([...$(id).options].some((o) => o.value === v)) $(id).value = v; };
+  set("m-device", m.device); set("m-det", m.det); set("m-rec", m.rec); set("m-table", m.table ?? "");
+  for (const el of $("m-addons").querySelectorAll("input[data-addon]")) el.checked = !!m[el.dataset.addon];
+  saveModels();
+}
+
+function saveModels() {
+  const m = chosenModels();
+  if (!m) return;
+  localStorage.setItem(MODEL_KEY, JSON.stringify(m));
+  $("modelTag").textContent = `(${modelLabel(m)})`;
+}
+
+function resetModels() { if (registry) applyModels(registry.defaults); }
+
+/** Short name of a model setup, e.g. "GPU · det server · rec mobile · +UVDoc · table SLANet_plus". */
+function modelLabel(m) {
+  if (!m) return "no OCR";
+  const addons = registry ? Object.keys(registry.addons).filter((k) => m[k]).map((k) => registry.addons[k].model) : [];
+  return [String(m.device || "cpu").toUpperCase(), `det ${m.det}`, `rec ${m.rec}`, ...addons.map((a) => "+" + a),
+    ...(m.table ? [`table ${m.table}`] : [])].join(" · ");
+}
+
+/** "&det=server&..." with only the settings that differ from production ("" = production setup). */
+function modelQuery() {
+  const m = chosenModels();
+  if (!m) return "";
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(m)) {
+    if (v === registry.defaults[k]) continue;
+    q.set(k, typeof v === "boolean" ? (v ? "1" : "0") : v);  // "0": a sub-model that is on by default, turned off
+  }
+  const s = q.toString();
+  return s ? "&" + s : "";
+}
+loadModels();
+
+// ---------------------------------------------------------------- benchmark
+const fmt = (v, unit = "", dp = 1) => (typeof v === "number" ? v.toFixed(dp) + unit : "–");
+const pair = (a, b, unit) => `${fmt(a)} / ${fmt(b)}${unit}`;
+
+/** One line of the comparison table, from a finished read. */
+function summarizeRun(d) {
+  const ps = d.benchmark?.pages || [];
+  const vals = (k) => ps.map((p) => p.resources?.[k]).filter((v) => typeof v === "number");
+  const max = (k) => (vals(k).length ? Math.max(...vals(k)) : null);
+  const avg = (k) => (vals(k).length ? vals(k).reduce((a, b) => a + b, 0) / vals(k).length : null);
+  const total = (f) => ps.reduce((a, p) => a + (Number(f(p)) || 0), 0);
+  const confs = (d.words?.ocr || []).map((w) => w.conf);
+  return {
+    at: new Date().toLocaleString(), file: d.file, setup: ps.length ? modelLabel(ps[0].models) : "no OCR (PDF text layer)",
+    pages: ps.length, totalS: d.ms / 1000, ocrS: total((p) => p.serviceSeconds), loadS: total((p) => p.resources?.model_load_seconds),
+    cpuAvg: avg("cpu_avg_pct"), cpuPeak: max("cpu_peak_pct"), ramPeak: max("ram_peak_mb"),
+    gpuAvg: avg("gpu_util_avg_pct"), gpuPeak: max("gpu_util_peak_pct"), gpuMem: max("gpu_mem_peak_mb"), gpuTotal: max("gpu_mem_total_mb"),
+    found: d.fields.filter((f) => f.value !== null && !f.notApplicable).length, grade: d.grade,
+    meanConf: confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : null,
+  };
+}
+
+function loadRuns() { try { return JSON.parse(localStorage.getItem(RUNS_KEY) || "[]"); } catch { return []; } }
+function recordRun(d) { localStorage.setItem(RUNS_KEY, JSON.stringify([summarizeRun(d), ...loadRuns()].slice(0, MAX_RUNS))); }
+function clearRuns() { localStorage.removeItem(RUNS_KEY); renderBench(); }
+
+function renderBench() {
+  let html = "<h4>This bill</h4>";
+  const ps = doc?.benchmark?.pages || [];
+  if (!doc) html += `<p class="muted">Read a bill to see its timings and CPU / RAM / GPU use.</p>`;
+  else if (!ps.length) html += `<p class="muted">No OCR ran: read from the PDF text layer, or the OCR service failed (Tesseract fallback).</p>`;
+  else {
+    html += `<p class="muted">${esc(modelLabel(ps[0].models))}. CPU % is the share of all ${esc(ps[0].resources?.cpu_cores ?? "?")} cores;
+      GPU figures are for the whole card. The first page of a new setup includes its model load.</p>
+      <table><thead><tr><th>Page</th><th>Lang</th><th>OCR s</th><th>Model load s</th><th>CPU avg / peak</th><th>RAM peak</th>
+      <th>GPU avg / peak</th><th>GPU memory peak</th><th>Round trip s</th></tr></thead><tbody>` +
+      ps.map((p) => { const r = p.resources || {}; return `<tr><td>${p.page}</td><td>${esc(p.lang)}</td><td>${fmt(p.serviceSeconds, "", 2)}</td>
+        <td>${fmt(r.model_load_seconds, "", 2)}</td><td>${pair(r.cpu_avg_pct, r.cpu_peak_pct, " %")}</td><td>${fmt(r.ram_peak_mb, " MB", 0)}</td>
+        <td>${pair(r.gpu_util_avg_pct, r.gpu_util_peak_pct, " %")}</td>
+        <td>${fmt(r.gpu_mem_peak_mb, "", 0)} / ${fmt(r.gpu_mem_total_mb, " MB", 0)}</td><td>${fmt(p.roundTripMs / 1000, "", 2)}</td></tr>`; }).join("") +
+      "</tbody></table>";
+    for (const p of ps.filter((x) => x.table)) {
+      html += `<h4>Table found on page ${p.page} (${p.table.cells} cells, ${fmt(p.table.seconds, " s", 2)})</h4><div class="tbl">${p.table.html}</div>`;
+    }
+  }
+  const runs = loadRuns();
+  html += `<h4>Compare runs <button onclick="clearRuns()" style="margin-left:8px">Clear</button></h4>`;
+  html += !runs.length ? `<p class="muted">Each bill you read is added here, so you can compare setups (CPU vs GPU, mobile vs server).</p>` :
+    `<table><thead><tr><th>When</th><th>File</th><th>Setup</th><th>Pages</th><th>Total s</th><th>OCR s</th><th>Load s</th>
+      <th>CPU avg / peak</th><th>RAM peak</th><th>GPU avg / peak</th><th>GPU mem</th><th>Fields</th><th>Grade</th><th>Mean conf</th></tr></thead><tbody>` +
+    runs.map((r) => `<tr><td>${esc(r.at)}</td><td>${esc(r.file)}</td><td>${esc(r.setup)}</td><td>${r.pages}</td><td>${fmt(r.totalS, "", 2)}</td>
+      <td>${fmt(r.ocrS, "", 2)}</td><td>${fmt(r.loadS, "", 2)}</td><td>${pair(r.cpuAvg, r.cpuPeak, " %")}</td><td>${fmt(r.ramPeak, " MB", 0)}</td>
+      <td>${pair(r.gpuAvg, r.gpuPeak, " %")}</td><td>${fmt(r.gpuMem, "", 0)} / ${fmt(r.gpuTotal, " MB", 0)}</td><td>${r.found}</td>
+      <td>${esc(r.grade)}</td><td>${fmt(r.meanConf)}</td></tr>`).join("") + "</tbody></table>";
+  $("tab-bench").innerHTML = html;
+}
+
+// ---------------------------------------------------------------- upload queue
+$("files").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+const drop = $("drop");
+["dragenter", "dragover"].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+document.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
+
+function addFiles(list) {
+  for (const file of list) queue.push({ file, lang: $("lang").value, mq: modelQuery() + ($("forceOcr").checked ? "&ocr=1" : ""), job: null });
+  $("q").textContent = queue.length;
+  if (!timer && !doc) nextBill(); else prefetch();
+}
+
+/** Reads one bill on the server; resolves to the result or throws a readable error. */
+async function readBill(file, lang, mq = "") {
+  const r = await fetch(`/api/extract?name=${encodeURIComponent(file.name)}${lang === "en" ? "&lang=en" : ""}${mq}`, { method: "POST", body: file });
+  const body = await r.text();
+  let j;
+  try { j = JSON.parse(body); } catch {
+    throw new Error(body ? `server sent an unexpected answer (HTTP ${r.status})`
+      : "no answer from the server: it stopped or restarted while reading. Is `npm run ui` still running? Then try again.");
+  }
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  if (!j.ok) throw new Error(j.hint || `not read: ${j.message} (${j.reason})`);
+  return j;
+}
+
+/** Start reading the next queued bill in the background, so "Next" is instant. */
+function prefetch() {
+  const it = queue[0];
+  if (it && !it.job) {
+    it.t0 = Date.now();
+    it.job = readBill(it.file, it.lang, it.mq);
+    it.job.then(() => { it.done = true; updateQueue(); }, () => { it.done = true; updateQueue(); });
+  }
+  updateQueue();
+}
+
+function updateQueue() {
+  $("q").textContent = queue.length + (queue[0]?.done ? " (next ready)" : queue[0]?.job ? " (reading next…)" : "");
+  $("nextBtn").disabled = !queue.length;
+}
+
+async function nextBill() {
+  if (doc && unsavedChecks() && !confirm("You have checked fields that are not saved. Go to the next bill anyway?")) return;
+  $("nextBtn").disabled = true;
+  if (!queue.length) { msg("Queue empty. Choose more bills."); return; }
+  const it = queue.shift();
+  if (!it.job) { it.t0 = Date.now(); it.job = readBill(it.file, it.lang, it.mq); }
+  prefetch();                                   // the one after it starts now, in parallel
+  timer = setInterval(() => msg(`Reading ${it.file.name} … ${Math.round((Date.now() - it.t0) / 1000)} s`), 400);
+  try {
+    doc = await it.job;
+    doc._file = it.file;                          // kept for "Compare models"
+    for (const fl of doc.fields) { fl.original = fl.value; fl.verdict = null; }
+    doc.saved = false;
+    pg = 0; sel = null;
+    recordRun(doc);
+    render();
+    if (tab === "bench") renderBench();
+    const nF = doc.fields.filter((x) => x.value !== null).length;
+    msg(`${doc.file}: ${nF} of ${doc.fields.filter((x) => !x.notApplicable).length} fields found · read in ${(doc.ms / 1000).toFixed(1)} s · ${doc.source}` +
+        (queue.length ? ` · ${queue.length} more in queue` : ""));
+  } catch (e) {
+    doc = null; clearView();
+    msg(`${it.file.name}: ${e.message}`, true);
+  } finally {
+    clearInterval(timer); timer = null;
+    updateQueue();
+  }
+}
+
+function clearView() {
+  $("viewer").innerHTML = `<div class="empty">No page to show.</div>`;
+  $("rows").innerHTML = ""; $("grade").textContent = ""; $("summary").textContent = "";
+  $("saveBtn").disabled = $("dlBtn").disabled = true;
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  $("saveBtn").disabled = $("dlBtn").disabled = false;
+  $("grade").textContent = doc.grade;
+  $("grade").className = "grade bg-" + doc.grade;
+  const by = { A: 0, B: 0, C: 0 };
+  doc.fields.filter((f) => !f.notApplicable && f.value !== null).forEach((f) => by[f.grade]++);
+  $("summary").innerHTML = `supplier <b>${esc(doc.supplier || "not recognised")}</b>` +
+    (doc.supplierGuessed ? ` <span class="lowconf" title="name not found in the text; layout chosen by its labels">(guessed)</span>` : "") +
+    ` · A ${by.A} · B ${by.B} · C ${by.C}` +
+    ` · not found ${doc.fields.filter((f) => !f.notApplicable && f.value === null).length}`;
+  $("pageSel").innerHTML = doc.pageImages.map((_, i) => `<option value="${i}">Page ${i + 1} / ${doc.pageImages.length}</option>`).join("");
+  $("pageSel").value = pg;
+  const tess = (doc.pageEngines || []).filter((p) => p.engine === "tesseract").map((p) => p.page);
+  $("src").innerHTML = esc(doc.source) + (tess.length
+    ? ` · <span class="lowconf" title="PaddleOCR failed or timed out on these pages; the weaker Tesseract fallback read them">page ${tess.join(", ")} read by Tesseract fallback</span>` : "");
+  const sets = [["ocr", "OCR words"], ["text", "PDF text layer words"]].filter(([k]) => doc.words[k].length);
+  $("wordSet").innerHTML = sets.map(([k, t]) => `<option value="${k}">${t} (${doc.words[k].length})</option>`).join("");
+  $("fullSet").innerHTML = $("wordSet").innerHTML;
+  renderChecks();
+  renderViewer();
+  renderTable();
+  renderText();
+  renderFull();
+}
+
+// ---------------------------------------------------------------- full text (every word, page layout kept, tables as tables)
+const median = (a) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+/**
+ * One page's words as visual rows: words whose vertical centres are within half a letter height share a row
+ * (OCR line numbers are not used: PaddleOCR gives each column of a row its own line). Each row is split into
+ * cells at gaps wider than 1.5 letter heights, which is where one column ends and the next begins.
+ */
+function pageRows(words) {
+  const h = median(words.map((w) => w.h)) || 10;
+  const rows = [];
+  for (const w of [...words].sort((a, b) => (a.y + a.h / 2) - (b.y + b.h / 2))) {
+    const cy = w.y + w.h / 2, row = rows.at(-1);
+    if (row && Math.abs(cy - row.cy) <= h * 0.5) {
+      row.words.push(w);
+      row.cy += (cy - row.cy) / row.words.length;
+    } else rows.push({ cy, words: [w] });
+  }
+  for (const r of rows) {
+    r.words.sort((a, b) => a.x - b.x);
+    r.cells = [];
+    for (const w of r.words) {
+      const c = r.cells.at(-1);
+      if (c && w.x - c.x1 <= h * 1.5) { c.words.push(w); c.x1 = Math.max(c.x1, w.x + w.w); }
+      else r.cells.push({ x0: w.x, x1: w.x + w.w, words: [w] });
+    }
+    for (const c of r.cells) c.text = c.words.map((w) => w.text).join(" ");
+  }
+  return { rows, h };
+}
+
+/**
+ * Tables: a run of rows that starts with 3+ cells and continues while rows have 2+ cells, with at least two rows
+ * of 3+ cells. Columns are the x ranges the cells of those rows cover (overlapping ranges merged), so left-,
+ * right- and centre-aligned columns all work. Needs 3+ columns. Returns blocks of rows, each a table or plain text.
+ */
+function splitTables(rows, h) {
+  const blocks = [];
+  let i = 0;
+  while (i < rows.length) {
+    if (rows[i].cells.length >= 3) {
+      let j = i + 1;
+      while (j < rows.length && rows[j].cells.length >= 2) j++;
+      while (j > i && rows[j - 1].cells.length < 3) j--;          // do not end a table on a 2-cell row
+      const part = rows.slice(i, j), wide = part.filter((r) => r.cells.length >= 3);
+      if (wide.length >= 2) {
+        const spans = wide.flatMap((r) => r.cells.map((c) => [c.x0, c.x1])).sort((a, b) => a[0] - b[0]);
+        const cols = [];
+        for (const [a, b] of spans) {
+          const c = cols.at(-1);
+          if (c && a <= c[1] + h * 0.3) c[1] = Math.max(c[1], b); else cols.push([a, b]);
+        }
+        if (cols.length >= 3) {
+          const grid = part.map((r) => {
+            const out = cols.map(() => []);
+            for (const c of r.cells) {
+              let best = 0, bestScore = -Infinity;
+              cols.forEach(([a, b], k) => {
+                const overlap = Math.min(b, c.x1) - Math.max(a, c.x0);
+                const score = overlap > 0 ? overlap : -Math.abs((a + b) / 2 - (c.x0 + c.x1) / 2);
+                if (score > bestScore) { bestScore = score; best = k; }
+              });
+              out[best].push(c.text);
+            }
+            return out.map((t) => t.join(" "));
+          });
+          blocks.push({ table: grid });
+          i = j;
+          continue;
+        }
+      }
+    }
+    const last = blocks.at(-1);
+    if (last && last.rows) last.rows.push(rows[i]); else blocks.push({ rows: [rows[i]] });
+    i++;
+  }
+  return blocks;
+}
+
+/** A text row as one line: cells placed at their page position (keep spacing) or joined with " | ". */
+function rowText(r, layout, minX, charW) {
+  if (!layout) return r.cells.map((c) => c.text).join(" | ");
+  let s = "";
+  for (const c of r.cells) {
+    const at = Math.max(0, Math.round((c.x0 - minX) / charW));
+    s += (s.length ? " ".repeat(Math.max(2, at - s.length)) : " ".repeat(at)) + c.text;
+  }
+  return s;
+}
+
+/** A table as aligned plain text: "| a | b |" rows, a rule under the first row. */
+function tableText(grid) {
+  const n = grid[0].length;
+  const width = [...Array(n)].map((_, k) => Math.max(3, ...grid.map((r) => r[k].length)));
+  const line = (r) => "| " + r.map((t, k) => t.padEnd(width[k])).join(" | ") + " |";
+  return [line(grid[0]), "|" + width.map((w) => "-".repeat(w + 2)).join("|") + "|", ...grid.slice(1).map(line)].join("\n");
+}
+
+function renderFull() {
+  if (!doc) return;
+  const set = doc.words[$("fullSet").value] || [];
+  const layout = $("fullLayout").checked;
+  const pages = [...new Set(set.map((w) => w.page))].sort((a, b) => a - b);
+  let html = "", txt = [], tables = 0;
+  for (const p of pages) {
+    const words = set.filter((w) => w.page === p && String(w.text).trim());
+    if (!words.length) continue;
+    const { rows, h } = pageRows(words);
+    const minX = Math.min(...words.map((w) => w.x));
+    const charW = median(words.filter((w) => w.text.length >= 2).map((w) => w.w / w.text.length)) || h * 0.55;
+    html += `<h4>Page ${p}</h4>`;
+    txt.push(`==================== Page ${p} ====================`);
+    for (const b of splitTables(rows, h)) {
+      if (b.table) {
+        tables++;
+        html += `<div class="tlabel">Table ${tables}</div><table class="ft">` +
+          b.table.map((r) => `<tr>${r.map((t) => `<td>${esc(t)}</td>`).join("")}</tr>`).join("") + `</table>`;
+        txt.push("", `[Table ${tables}]`, tableText(b.table), "");
+      } else {
+        const lines = b.rows.map((r) => rowText(r, layout, minX, charW));
+        html += `<pre>${esc(lines.join("\n"))}</pre>`;
+        txt.push(...lines);
+      }
+    }
+    txt.push("");
+  }
+  doc._fullText = txt.join("\n");
+  $("fullInfo").textContent = set.length ? `${set.length} words · ${pages.length} page(s) · ${tables} table(s) found` : "";
+  $("fullOut").innerHTML = html || `<div class="empty">No text read from this bill.</div>`;
+}
+
+// ---------------------------------------------------------------- compare models (mobile vs server)
+const CMP_KEY = "ebrm.compareRuns";
+const pct = (v) => (typeof v === "number" ? (100 * v).toFixed(1) + " %" : "–");
+
+/** Which setup wins this bill: fields correct, then words correct (answer key), then compulsory/fields found, grade A, confidence. */
+function cmpWinner(rs) {
+  const ok = rs.filter((r) => r.ok);
+  if (ok.length < 2) return ok[0] ? { id: ok[0].id, why: "the other setup failed" } : null;
+  const order = [["fieldsCorrect", "more fields correct"], ["wordAccuracy", "more words read correctly"], ["compulsoryFound", "more compulsory fields found"],
+    ["fieldsFound", "more fields found"], ["gradeA", "more fields at grade A"], ["meanConf", "higher confidence"]];
+  for (const [k, why] of order) {
+    const [a, b] = ok;
+    if (a[k] == null || b[k] == null) continue;
+    const d = a[k] - b[k];
+    if (Math.abs(d) > (k === "meanConf" ? 0.5 : k === "wordAccuracy" || k === "fieldsCorrect" ? 0.005 : 0)) return { id: d > 0 ? a.id : b.id, why };
+  }
+  return { id: null, why: "same result" };
+}
+
+async function runCompare() {
+  if (!doc?._file) return msg("Read a bill first, then compare.", true);
+  const file = doc._file;
+  $("cmpBtn").disabled = true;
+  const t0 = Date.now();
+  const tick = setInterval(() => ($("cmpStatus").textContent = `Reading ${file.name} with both setups … ${Math.round((Date.now() - t0) / 1000)} s`), 500);
+  try {
+    const r = await fetch(`/api/compare?name=${encodeURIComponent(file.name)}&device=${$("cmpDevice").value}`, { method: "POST", body: file });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    renderCompare(j);
+    try { localStorage.setItem(CMP_KEY, JSON.stringify([{ at: Date.now(), file: j.file, answerKey: j.answerKey, results: j.results.map(({ values, ...x }) => x) }, ...loadCompare()].slice(0, 200))); } catch { /* storage off */ }
+    renderCompareTotals();
+    $("cmpStatus").textContent = `Done in ${Math.round((Date.now() - t0) / 1000)} s`;
+  } catch (e) {
+    $("cmpStatus").textContent = "";
+    msg(`Compare failed: ${e.message}`, true);
+  } finally { clearInterval(tick); $("cmpBtn").disabled = false; }
+}
+
+function renderCompare(j) {
+  const rs = j.results, ok = rs.filter((r) => r.ok), win = cmpWinner(rs);
+  const rows = [
+    ["Words read correctly (vs PDF text)", "wordAccuracy", pct, true],
+    ["Fields correct (vs PDF text)", "fieldsCorrect", pct, true],
+    ["Compulsory fields found (of 8)", "compulsoryFound", (v) => v, true],
+    ["Fields found (of 39)", "fieldsFound", (v) => v, true],
+    ["Fields at grade A", "gradeA", (v) => v, true],
+    ["Mean word confidence", "meanConf", (v) => (typeof v === "number" ? v.toFixed(1) : "–"), true],
+    ["Marathi words read", "marathiWords", (v) => v, true],
+    ["Words read", "words", (v) => v, null],
+    ["Time (s)", "seconds", (v) => v.toFixed(1), false],
+  ].filter(([, k]) => j.answerKey || (k !== "wordAccuracy" && k !== "fieldsCorrect"));
+  const best = (k, higher) => {
+    if (higher === null || ok.length < 2 || ok.some((r) => r[k] == null)) return null;
+    const vals = ok.map((r) => r[k]);
+    if (vals[0] === vals[1]) return null;
+    return ok[(higher ? vals[0] > vals[1] : vals[0] < vals[1]) ? 0 : 1].id;
+  };
+  let html = `<h4>${esc(j.file)} · ${j.device.toUpperCase()}</h4><p class="muted">` + (j.answerKey
+    ? `Answer key: the PDF's own text (${j.refWords} words, ${j.refFields} fields read from it at grade A/B).`
+    : `Scan (no PDF text): no exact answer key. Compared by fields found, confidence and agreement.`) +
+    (j.agreement != null ? ` The two setups agree on <b>${pct(j.agreement)}</b> of the fields both read.` : "") + `</p>`;
+  if (win) html += `<p style="font-size:14px">Best for this bill: <b style="color:var(--A)">${esc(win.id ? rs.find((r) => r.id === win.id).label : "tie")}</b> <span class="muted">(${esc(win.why)})</span></p>`;
+  html += `<table><thead><tr><th>Measure</th>${rs.map((r) => `<th>${esc(r.label)}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(([t, k, f, higher]) => { const b = best(k, higher); return `<tr><td>${t}</td>${rs.map((r) => r.ok
+      ? `<td style="${b === r.id ? "color:var(--A);font-weight:700" : ""}">${f(r[k])}${b === r.id ? " ✓" : ""}</td>` : `<td class="lowconf">failed</td>`).join("")}</tr>`; }).join("") +
+    `</tbody></table>`;
+  for (const r of ok) {
+    if (r.compulsoryMissing?.length) html += `<p class="muted"><b>${esc(r.label)}</b> missed compulsory: ${r.compulsoryMissing.map(nice).join(", ")}</p>`;
+    if (r.wrongFields?.length) html += `<p class="muted"><b>${esc(r.label)}</b> differs from the PDF text on: ` +
+      r.wrongFields.map((w) => `${esc(nice(w.key))} (PDF ${esc(w.expected)}, read ${esc(w.read ?? "nothing")})`).join("; ") + `</p>`;
+  }
+  for (const r of rs.filter((x) => !x.ok)) html += `<p class="lowconf">${esc(r.label)} failed: ${esc(r.error)}</p>`;
+  $("cmpOut").innerHTML = html;
+}
+
+function loadCompare() { try { return JSON.parse(localStorage.getItem(CMP_KEY) || "[]"); } catch { return []; } }
+function clearCompare() { try { localStorage.removeItem(CMP_KEY); } catch { /* ignore */ } renderCompareTotals(); }
+
+/** Totals over every bill compared on this browser: average per setup, and how many bills each one won. */
+function renderCompareTotals() {
+  const runs = loadCompare();
+  if (!runs.length) { $("cmpTotals").innerHTML = ""; return; }
+  const ids = ["mobile", "server"], label = { mobile: "Mobile", server: "Server" };
+  const avg = (id, k) => { const v = runs.map((r) => r.results.find((x) => x.id === id && x.ok)?.[k]).filter((x) => typeof x === "number"); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const wins = { mobile: 0, server: 0, tie: 0 };
+  for (const r of runs) { const w = cmpWinner(r.results); if (w) wins[w.id ?? "tie"]++; }
+  const keyed = runs.filter((r) => r.answerKey).length;
+  const line = (t, k, f) => `<tr><td>${t}</td>${ids.map((id) => `<td>${f(avg(id, k))}</td>`).join("")}</tr>`;
+  const n = (v) => (v == null ? "–" : v.toFixed(1));
+  $("cmpTotals").innerHTML = `<h4>All compared bills on this browser: ${runs.length} (${keyed} digital PDF with answer key)</h4>
+    <p>Bills won: <b>Mobile ${wins.mobile}</b> · <b>Server ${wins.server}</b> · tie ${wins.tie}</p>
+    <table><thead><tr><th>Average</th>${ids.map((id) => `<th>${label[id]}</th>`).join("")}</tr></thead><tbody>
+    ${line("Words read correctly (digital PDFs)", "wordAccuracy", pct)}${line("Fields correct (digital PDFs)", "fieldsCorrect", pct)}
+    ${line("Compulsory fields found (of 8)", "compulsoryFound", n)}${line("Fields found (of 39)", "fieldsFound", n)}
+    ${line("Mean confidence", "meanConf", n)}${line("Time per bill (s)", "seconds", n)}</tbody></table>`;
+}
+
+function copyFull() {
+  if (!doc?._fullText) return;
+  const done = () => msg("All text copied.");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(doc._fullText).then(done, () => fallbackCopy(doc._fullText, done));
+  else fallbackCopy(doc._fullText, done);
+}
+
+/** Copy without the clipboard API (page opened over plain http on another machine). */
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch { msg("Copy failed: select the text and press Ctrl+C.", true); }
+  ta.remove();
+}
+
+function downloadFull() {
+  if (!doc?._fullText) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + doc._fullText], { type: "text/plain;charset=utf-8" }));
+  a.download = doc.file.replace(/\.[^.]+$/, "") + "_text.txt";
+  a.click();
+}
+
+function boxesOnPage() {
+  return doc.fields.filter((f) => f.bbox && f.page === pg + 1);
+}
+
+function renderViewer() {
+  if (!doc) return;
+  const src = doc.pageImages[pg];
+  $("viewer").innerHTML = `<img id="pageImg" src="${src}"><svg id="ov"></svg>`;
+  $("pageImg").onload = (e) => { img.w = e.target.naturalWidth; img.h = e.target.naturalHeight; drawBoxes(); };
+}
+
+function drawBoxes() {
+  const svg = $("ov");
+  if (!svg) return;
+  svg.setAttribute("viewBox", `0 0 ${img.w} ${img.h}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  let html = "";
+  if ($("showWords").checked) {
+    const set = doc.words[$("wordSet").value] || [];
+    for (const w of set.filter((w) => w.page === pg + 1))
+      html += `<rect class="word" x="${w.x}" y="${w.y}" width="${w.w}" height="${w.h}"><title>${esc(w.text)} (${Math.round(w.conf)})</title></rect>`;
+  }
+  for (const f of boxesOnPage()) {
+    const b = f.bbox;
+    html += `<rect class="g${f.grade} ${f.key === sel ? "sel" : ""}" data-k="${f.key}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">` +
+      `<title>${esc(nice(f.key))}: ${esc(f.value)}</title></rect>`;
+  }
+  svg.innerHTML = html;
+}
+
+function rowClass(f) {
+  return [f.notApplicable ? "na" : f.value === null ? "missing" : "", f.verdict ? "v-" + f.verdict : "", f.key === sel ? "sel" : ""].join(" ");
+}
+
+function renderTable() {
+  if (!doc) return;
+  const flt = $("filter").value;
+  const keep = (f) => flt === "all" || (flt === "found" && f.value !== null) || (flt === "missing" && f.value === null && !f.notApplicable) ||
+    (flt === "C" && f.grade === "C" && !f.notApplicable) || (flt === "unchecked" && !f.verdict && !f.notApplicable) || (flt === "bad" && f.verdict === "bad");
+  $("rows").innerHTML = doc.fields.filter(keep).map((f) => {
+    const v = f.value === null ? "" : f.value;
+    const ph = f.notApplicable ? "not applicable" : "not found";
+    return `<tr data-k="${f.key}" class="${rowClass(f)}">
+      <td title="${esc(f.key)}">${esc(nice(f.key))}${f.vlmNote ? ` <span class="muted" title="${esc(f.vlmNote)}">ⓘ</span>` : ""}${f.labelFallback ? ` <span class="muted" title="found with another supplier's label for this field: add this label to the template if it is right">⇄</span>` : ""}</td>
+      <td><input value="${esc(v)}" placeholder="${ph}"></td>
+      <td>${f.notApplicable ? "" : `<span class="pill bg-${f.grade}">${f.grade}</span>`}</td>
+      <td class="muted">${f.value === null ? "" : Math.round(f.confidence)}</td>
+      <td class="raw" title="${esc(f.raw)}">${esc(f.raw ?? "")}${f.page ? ` <span class="muted">p${f.page}</span>` : ""}</td>
+      <td>${f.notApplicable ? "" : `<button class="vb ok ${f.verdict === "ok" ? "on" : ""}" data-v="ok" title="value is correct (or correctly not found)">✓</button><button class="vb bad ${f.verdict === "bad" ? "on" : ""}" data-v="bad" title="value is wrong / missed: type the right value">✗</button>`}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Nothing to show for this filter.</td></tr>`;
+  updateScore();
+}
+
+function updateScore() {
+  const live = doc.fields.filter((f) => !f.notApplicable);
+  const ok = live.filter((f) => f.verdict === "ok").length, bad = live.filter((f) => f.verdict === "bad").length;
+  $("score").textContent = ok + bad ? `checked ${ok + bad}/${live.length} · correct ${ok} · wrong ${bad} · ${Math.round(100 * ok / (ok + bad))}%` : "";
+}
+
+function renderChecks() {
+  const checks = (doc.truth && doc.truth.checks) || [];
+  $("tab-checks").innerHTML = checks.length ? checks.map((c) => {
+    const extra = Object.entries(c).filter(([k]) => !["id", "outcome", "keys", "lifts"].includes(k))
+      .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
+    return `<div><span class="o-${c.outcome}">${esc(c.outcome)}</span> <b>${esc(c.id)}</b> <span class="muted">${esc((c.keys || []).join(", "))}</span><br><span class="muted">${esc(extra)}</span></div>`;
+  }).join("") : `<div class="muted">No checks ran.</div>`;
+}
+
+function renderText() {
+  if (!doc) return;
+  const set = doc.words[$("wordSet").value] || [];
+  const q = $("find").value.trim().toLowerCase();
+  const lines = new Map();
+  for (const w of set) {
+    const k = `${w.page}|${w.line}`;
+    if (!lines.has(k)) lines.set(k, { page: w.page, words: [] });
+    lines.get(k).words.push(w);
+  }
+  const rows = [...lines.values()].map((l) => {
+    l.words.sort((a, b) => a.x - b.x);
+    return { page: l.page, text: l.words.map((w) => w.text).join(" "), conf: Math.min(...l.words.map((w) => w.conf)),
+      box: { x: Math.min(...l.words.map((w) => w.x)), y: Math.min(...l.words.map((w) => w.y)),
+             x1: Math.max(...l.words.map((w) => w.x + w.w)), y1: Math.max(...l.words.map((w) => w.y + w.h)) } };
+  }).sort((a, b) => a.page - b.page || a.box.y - b.box.y || a.box.x - b.box.x);
+  doc._lines = rows;
+  $("textRows").innerHTML = rows.map((l, i) => (q && !l.text.toLowerCase().includes(q)) ? "" :
+    `<tr data-i="${i}"><td class="muted">${l.page}</td><td>${esc(l.text)}</td><td class="${l.conf < 80 ? "lowconf" : "muted"}">${Math.round(l.conf)}</td></tr>`).join("") ||
+    `<tr><td colspan="3" class="muted">No text.</td></tr>`;
+}
+
+async function renderStats() {
+  const s = await (await fetch("/api/stats")).json();
+  let html = `<div style="padding:10px"><b>${s.bills.length}</b> checked bills saved in <code>ui-data/verified/</code></div>`;
+  for (const [sup, fields] of Object.entries(s.perField)) {
+    const rows = Object.entries(fields).map(([k, v]) => ({ k, ...v, n: v.ok + v.bad, pct: v.ok / Math.max(1, v.ok + v.bad) }))
+      .sort((a, b) => a.pct - b.pct);
+    const tot = rows.reduce((a, r) => ({ ok: a.ok + r.ok, n: a.n + r.n }), { ok: 0, n: 0 });
+    html += `<table><thead><tr><th colspan="4">${esc(sup)} · overall ${Math.round(100 * tot.ok / Math.max(1, tot.n))}% (${tot.ok}/${tot.n})</th></tr>
+      <tr><th>Field (worst first)</th><th>Correct</th><th>Wrong</th><th>%</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr><td>${esc(nice(r.k))}</td><td>${r.ok}</td><td>${r.bad}</td><td class="${r.pct < 0.8 ? "lowconf" : ""}">${Math.round(100 * r.pct)}%</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+  $("tab-stats").innerHTML = html;
+}
+
+// ---------------------------------------------------------------- interaction
+function select(k, fromViewer) {
+  sel = k;
+  const f = doc.fields.find((x) => x.key === k);
+  if (f && f.page && f.page - 1 !== pg) { pg = f.page - 1; $("pageSel").value = pg; renderViewer(); }
+  else drawBoxes();
+  document.querySelectorAll("#rows tr.sel").forEach((x) => x.classList.remove("sel"));
+  const tr = document.querySelector(`#rows tr[data-k="${k}"]`);
+  tr?.classList.add("sel");
+  if (fromViewer) { tr?.scrollIntoView({ block: "center" }); tr?.querySelector("input")?.focus(); }
+  else setTimeout(() => document.querySelector(`#ov rect[data-k="${k}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" }), 50);
+}
+
+function setVerdict(k, v) {
+  const f = doc.fields.find((x) => x.key === k);
+  f.verdict = f.verdict === v ? null : v;
+  doc.saved = false;
+  const tr = document.querySelector(`#rows tr[data-k="${k}"]`);
+  if (tr) {
+    tr.className = rowClass(f);
+    tr.querySelectorAll(".vb").forEach((b) => b.classList.toggle("on", b.dataset.v === f.verdict));
+  }
+  updateScore();
+}
+
+function markRest(v) {
+  if (!doc) return;
+  doc.fields.filter((f) => !f.notApplicable && !f.verdict).forEach((f) => (f.verdict = v));
+  doc.saved = false;
+  renderTable();
+}
+
+const unsavedChecks = () => doc && !doc.saved && doc.fields.some((f) => f.verdict);
+
+$("rows").addEventListener("click", (e) => {
+  const b = e.target.closest(".vb");
+  const tr = e.target.closest("tr[data-k]");
+  if (b && tr) setVerdict(tr.dataset.k, b.dataset.v);
+});
+$("rows").addEventListener("focusin", (e) => { const tr = e.target.closest("tr[data-k]"); if (tr) select(tr.dataset.k, false); });
+$("rows").addEventListener("input", (e) => {
+  const tr = e.target.closest("tr[data-k]"); if (!tr) return;
+  const f = doc.fields.find((x) => x.key === tr.dataset.k);
+  const v = e.target.value.trim();
+  f.value = v === "" ? null : v;
+  if (String(f.value ?? "") !== String(f.original ?? "")) { if (f.verdict !== "bad") setVerdict(f.key, "bad"); }
+  doc.saved = false;
+});
+$("viewer").addEventListener("click", (e) => { const r = e.target.closest("rect[data-k]"); if (r) select(r.dataset.k, true); });
+$("pageSel").onchange = (e) => { pg = +e.target.value; renderViewer(); };
+$("showWords").onchange = drawBoxes;
+$("filter").onchange = renderTable;
+$("find").oninput = renderText;
+$("fullSet").onchange = renderFull;
+$("fullLayout").onchange = renderFull;
+$("wordSet").onchange = () => { renderText(); drawBoxes(); };
+$("textRows").addEventListener("click", (e) => {
+  const tr = e.target.closest("tr[data-i]"); if (!tr) return;
+  const l = doc._lines[+tr.dataset.i];
+  if (l.page - 1 !== pg) { pg = l.page - 1; $("pageSel").value = pg; renderViewer(); setTimeout(() => flash(l), 300); } else flash(l);
+});
+function flash(l) {
+  const svg = $("ov"); if (!svg) return;
+  svg.querySelector(".flash")?.remove();
+  svg.insertAdjacentHTML("beforeend", `<rect class="sel flash" x="${l.box.x}" y="${l.box.y}" width="${l.box.x1 - l.box.x}" height="${l.box.y1 - l.box.y}"></rect>`);
+  svg.querySelector(".flash").scrollIntoView({ block: "center", behavior: "smooth" });
+}
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+  for (const t of ["fields", "checks", "text", "full", "compare", "stats", "bench"]) $("tab-" + t).style.display = t === tab ? "" : "none";
+  if (tab === "compare") renderCompareTotals();
+  if (tab === "stats") renderStats();
+  if (tab === "bench") renderBench();
+});
+window.addEventListener("beforeunload", (e) => { if (unsavedChecks()) { e.preventDefault(); e.returnValue = ""; } });
+
+function copyText() {
+  if (!doc?._lines) return;
+  navigator.clipboard.writeText(doc._lines.map((l) => l.text).join("\n"));
+  msg("Text copied.");
+}
+
+// ---------------------------------------------------------------- save
+function checkPayload() {
+  return {
+    file: doc.file, upload: doc.saved_file || doc.saved, supplier: doc.supplier, grade: doc.grade, engine: doc.engine, source: doc.source,
+    fields: Object.fromEntries(doc.fields.filter((f) => !f.notApplicable).map((f) => [f.key, {
+      extracted: f.original, correct: f.verdict === "ok" ? f.original : f.value, verdict: f.verdict,
+      grade: f.grade, confidence: f.confidence, raw: f.raw, page: f.page,
+    }])),
+  };
+}
+
+async function saveCheck() {
+  if (!doc) return;
+  const unchecked = doc.fields.filter((f) => !f.notApplicable && !f.verdict).length;
+  if (unchecked && !confirm(`${unchecked} fields are not checked yet. Save anyway?`)) return;
+  const r = await fetch("/api/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(checkPayload()) });
+  const j = await r.json();
+  if (!r.ok) return msg(`Save failed: ${j.error}`, true);
+  doc.saved = true;
+  msg(`Saved: ${j.saved}`);
+  if (queue.length) nextBill();
+}
+
+function downloadJson() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(checkPayload(), null, 2)], { type: "application/json" }));
+  a.download = doc.file.replace(/\.[^.]+$/, "") + "_check.json";
+  a.click();
+}
+</script>
+</body>
+</html>

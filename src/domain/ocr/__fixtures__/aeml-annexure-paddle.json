@@ -1,0 +1,275 @@
+{
+"_note": "PP-OCRv5 output of one 'Annexure for Contract Details' page that follows the AEML joint invoice, trimmed to the header and first two contracts. Account masked.",
+"page1": [
+{
+"text": "\u7231",
+"conf": 0.1489,
+"box": [
+128,
+157,
+49,
+49
+]
+},
+{
+"text": "adani l electricity",
+"conf": 0.9078,
+"box": [
+63,
+579,
+364,
+85
+]
+},
+{
+"text": "Annexure for Contract Details of Account : 259999203",
+"conf": 0.9681,
+"box": [
+547,
+635,
+605,
+26
+]
+},
+{
+"text": "-PAGE2/108-",
+"conf": 0.9918,
+"box": [
+1404,
+643,
+118,
+20
+]
+},
+{
+"text": "Contract No. Contract Name",
+"conf": 0.9741,
+"box": [
+57,
+720,
+203,
+25
+]
+},
+{
+"text": "MF",
+"conf": 0.9946,
+"box": [
+334,
+723,
+28,
+20
+]
+},
+{
+"text": "Period From Period To",
+"conf": 0.9307,
+"box": [
+417,
+721,
+155,
+25
+]
+},
+{
+"text": "Cur Rdg",
+"conf": 0.9285,
+"box": [
+613,
+722,
+63,
+24
+]
+},
+{
+"text": "Pre Rdg",
+"conf": 0.9565,
+"box": [
+690,
+723,
+62,
+24
+]
+},
+{
+"text": "Consmp",
+"conf": 0.9815,
+"box": [
+769,
+723,
+63,
+24
+]
+},
+{
+"text": "Penalty Qty. FC/ DC",
+"conf": 0.9737,
+"box": [
+847,
+726,
+139,
+20
+]
+},
+{
+"text": "Pnlt. on Dem.",
+"conf": 0.9616,
+"box": [
+1006,
+726,
+97,
+20
+]
+},
+{
+"text": "Elect",
+"conf": 0.996,
+"box": [
+1107,
+727,
+42,
+18
+]
+},
+{
+"text": "Tot/ Bal. FAC",
+"conf": 0.9788,
+"box": [
+1195,
+727,
+95,
+20
+]
+},
+{
+"text": "TOS",
+"conf": 0.9744,
+"box": [
+1290,
+728,
+36,
+18
+]
+},
+{
+"text": "GD",
+"conf": 0.9972,
+"box": [
+1363,
+727,
+27,
+20
+]
+},
+{
+"text": "Remarks",
+"conf": 0.9816,
+"box": [
+1446,
+727,
+66,
+20
+]
+},
+{
+"text": "Tariff",
+"conf": 0.9477,
+"box": [
+57,
+744,
+42,
+22
+]
+},
+{
+"text": "TOD",
+"conf": 0.9974,
+"box": [
+418,
+746,
+36,
+20
+]
+},
+{
+"text": "09-12Hrs",
+"conf": 0.9858,
+"box": [
+501,
+744,
+74,
+25
+]
+},
+{
+"text": "Tot./ Bal.",
+"conf": 0.9178,
+"box": [
+849,
+748,
+64,
+21
+]
+},
+{
+"text": "TOD0912",
+"conf": 0.9987,
+"box": [
+931,
+748,
+68,
+21
+]
+},
+{
+"text": "FAC0912",
+"conf": 0.997,
+"box": [
+1005,
+748,
+67,
+21
+]
+},
+{
+"text": "Chargesl",
+"conf": 0.8888,
+"box": [
+1108,
+747,
+67,
+25
+]
+},
+{
+"text": "Standby Chg",
+"conf": 0.9648,
+"box": [
+1194,
+750,
+93,
+21
+]
+},
+{
+"text": "COEP",
+"conf": 0.9941,
+"box": [
+1292,
+750,
+46,
+19
+]
+},
+{
+"text": "TOTAL",
+"conf": 0.9937,
+"box": [
+1361,
+748,
+55,
+25
+]
+}
+]
+}

@@ -1,0 +1,1227 @@
+{
+  "about": "Printed labels per field and supplier: the only place labels are kept (templates.ts reads them from here; every field must be listed for every supplier). display = main label; aliases = other printed forms (Marathi, older layouts, OCR misspellings); headerAliases = words that are a label only in a table header row. Spacing, punctuation and capitals do not matter. Short labels (CA, MF, Meter) are never borrowed by other suppliers (templates.ts isBorrowableLabel). After a change run: npx vitest run src/domain/ocr",
+  "version": 1,
+  "fields": {
+    "consumerNo": {
+      "AEML": {
+        "display": "Account No",
+        "aliases": [
+          "Consumer No",
+          "Consumer Number",
+          "CA No",
+          "CA",
+          "A/C No"
+        ]
+      },
+      "TPCD": {
+        "display": "CA Number",
+        "aliases": [
+          "Consumer Number",
+          "CA No",
+          "Consumer Number (CA no.)",
+          "Consumer No"
+        ]
+      },
+      "BEST": {
+        "display": "Consumer No",
+        "aliases": [
+          "ग्राहक क्र.",
+          "ग्राहक क्रमांक",
+          "Consumer Number",
+          "प्राहक क्र."
+        ]
+      },
+      "MSEDCL": {
+        "display": "Consumer Number",
+        "aliases": [
+          "ग्राहक क्रमांक",
+          "Consumer No.",
+          "ग्राहक क्र.",
+          "्राहक क्रमांक"
+        ]
+      }
+    },
+    "billNo": {
+      "AEML": {
+        "display": "Invoice No",
+        "aliases": [
+          "Bill Number",
+          "Bill No"
+        ]
+      },
+      "TPCD": {
+        "display": "Bill Number",
+        "aliases": [
+          "Bill No",
+          "BiI No"
+        ]
+      },
+      "BEST": {
+        "display": "Bill No",
+        "aliases": [
+          "Invoice No",
+          "देयक क्रमांक",
+          "देयक क्र.",
+          "बिल क्रमांक"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Bill Number",
+        "aliases": [
+          "Bill No.(GGN)",
+          "देयक क्रमांक",
+          "देयक क्र.",
+          "बिल क्रमांक"
+        ]
+      }
+    },
+    "billDate": {
+      "AEML": {
+        "display": "Invoice Date",
+        "aliases": [
+          "Bill Date"
+        ]
+      },
+      "TPCD": {
+        "display": "Bill Date",
+        "aliases": [
+          "Blll Date"
+        ]
+      },
+      "BEST": {
+        "display": "Bill Date",
+        "aliases": [
+          "देयक दिनांक",
+          "Date of Bill",
+          "बिल दिनांक",
+          "देयक तारीख",
+          "देपक दिनांक"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Date of Bill",
+        "aliases": [
+          "देयक दिनांक",
+          "Bill Date",
+          "बिल दिनांक",
+          "देयक तारीख"
+        ]
+      }
+    },
+    "billingMonth": {
+      "AEML": {
+        "display": "Billing Month",
+        "aliases": [
+          "Bill Month",
+          "Bill For",
+          "BIl Month"
+        ]
+      },
+      "TPCD": {
+        "display": "Bill Month"
+      },
+      "BEST": {
+        "display": "Billing Month",
+        "aliases": [
+          "देयक महिना",
+          "Bill For",
+          "बिलाचा महिना",
+          "देयकाचा महिना",
+          "Electricity Bill for Month of",
+          "देपक पहिना"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Bill Month",
+        "aliases": [
+          "Bill of Supply for the Month",
+          "वीज पुरवठा देयक माहे",
+          "वीज पुरवठा देयक",
+          "देयक महिना",
+          "बिलाचा महिना",
+          "देयकाचा महिना",
+          "BILL OF SUPPLY FOR THE MONTH OF"
+        ]
+      }
+    },
+    "dueDate": {
+      "AEML": {
+        "display": "Due Date",
+        "aliases": [
+          "Due By"
+        ]
+      },
+      "TPCD": {
+        "display": "Due Date"
+      },
+      "BEST": {
+        "display": "Due Date",
+        "aliases": [
+          "देय दिनांक",
+          "अंतिम तारीख",
+          "भरण्याची अंतिम तारीख",
+          "देयक भरण्याची अंतिम तारीख"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Due Date",
+        "aliases": [
+          "देय दिनांक",
+          "अंतिम तारीख",
+          "भरण्याची अंतिम तारीख",
+          "देयक भरण्याची अंतिम तारीख",
+          "या तारखे नंतर भरल्यास",
+          "अंतिम तारीरख"
+        ]
+      }
+    },
+    "ppdDate": {
+      "AEML": {
+        "display": "Prompt Payment Date",
+        "aliases": [
+          "Payable by Discount Date",
+          "By discount date",
+          "Discount date"
+        ]
+      },
+      "TPCD": {
+        "display": "Early Payment Date",
+        "aliases": [
+          "Prompt Payment Date",
+          "Discount Date"
+        ]
+      },
+      "BEST": {
+        "display": "Prompt Payment By",
+        "aliases": [
+          "तत्पर भरणा दिनांक",
+          "If payment is made on/before"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Prompt Payment Date",
+        "aliases": [
+          "If Paid Upto",
+          "तत्पर भरणा दिनांक",
+          "या तारखे पर्यत भरल्यास",
+          "या तारखे पर्यल भरल्यास"
+        ]
+      }
+    },
+    "tariffCategory": {
+      "AEML": {
+        "display": "Tariff Category",
+        "aliases": [
+          "Tariff"
+        ]
+      },
+      "TPCD": {
+        "display": "Tariff",
+        "aliases": [
+          "Tariff Category",
+          "Tari Category",
+          "Tarl Category"
+        ]
+      },
+      "BEST": {
+        "display": "Tariff Category",
+        "aliases": [
+          "ग्राहक प्रवर्ग",
+          "Tariff",
+          "दर संकेत",
+          "दर श्रेणी",
+          "दर प्रवर्ग"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Tariff Category",
+        "aliases": [
+          "दर संकेत",
+          "ग्राहक प्रवर्ग",
+          "दर श्रेणी",
+          "Tariff"
+        ]
+      }
+    },
+    "sanctionedLoadKw": {
+      "AEML": {
+        "display": "Sanctioned Load (kW)"
+      },
+      "TPCD": {
+        "display": "Sanctioned Load kW",
+        "aliases": [
+          "Sanctioned Ioad (kW)"
+        ]
+      },
+      "BEST": {
+        "display": "Sanctioned Load kW",
+        "aliases": [
+          "मंजूर भार",
+          "Sanctioned Load"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Sanctioned Load",
+        "aliases": [
+          "मंजुर भार"
+        ]
+      }
+    },
+    "contractDemandKva": {
+      "AEML": {
+        "display": "Contract Demand (kVA)",
+        "aliases": [
+          "Contract Demand"
+        ]
+      },
+      "TPCD": {
+        "display": "Contract Demand kVA",
+        "aliases": [
+          "Sanctioned Demand kVA"
+        ]
+      },
+      "BEST": {
+        "display": "Contract Demand kVA",
+        "aliases": [
+          "Contract Demand in KVA",
+          "करार मागणी",
+          "संविदा मागणी"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Contract Demand",
+        "aliases": [
+          "Contract Demand (KVA)",
+          "करार मागणी",
+          "संविदा मागणी"
+        ]
+      }
+    },
+    "meterNo": {
+      "AEML": {
+        "display": "Meter No",
+        "aliases": [
+          "Meter",
+          "Meter Number"
+        ]
+      },
+      "TPCD": {
+        "display": "Meter Number",
+        "aliases": [
+          "Meter No"
+        ]
+      },
+      "BEST": {
+        "display": "Meter No",
+        "aliases": [
+          "मिटर क्र.",
+          "मिटर क्रमांक"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Meter Number",
+        "aliases": [
+          "मिटर क्रमांक",
+          "Meter No.",
+          "मिटर क्र."
+        ]
+      }
+    },
+    "prevReading": {
+      "AEML": {
+        "display": "Previous Reading"
+      },
+      "TPCD": {
+        "display": "Opening Reading",
+        "aliases": [
+          "Opening Rdg",
+          "Opening Rdg.(b)"
+        ]
+      },
+      "BEST": {
+        "display": "Previous Reading",
+        "aliases": [
+          "मागील रिडिंग",
+          "मागील वाचन"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Previous Reading",
+        "aliases": [
+          "मागील रिडिंग",
+          "मागील वाचन"
+        ]
+      }
+    },
+    "presentReading": {
+      "AEML": {
+        "display": "Current Reading",
+        "aliases": [
+          "Present Reading"
+        ]
+      },
+      "TPCD": {
+        "display": "Closing Reading",
+        "aliases": [
+          "Closing Rdg",
+          "Closing Rdg.(a)"
+        ]
+      },
+      "BEST": {
+        "display": "Present Reading",
+        "aliases": [
+          "Current Reading",
+          "चालु रिडिंग",
+          "चालू वाचन"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Current Reading",
+        "aliases": [
+          "चालु रिडिंग",
+          "चालू वाचन"
+        ]
+      }
+    },
+    "multiplyingFactor": {
+      "AEML": {
+        "display": "Multiplying Factor"
+      },
+      "TPCD": {
+        "display": "MF"
+      },
+      "BEST": {
+        "display": "Meter Multiplier",
+        "aliases": [
+          "MF",
+          "गुणक अवयव"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Multiplying Factor",
+        "aliases": [
+          "गुणक अवयव"
+        ]
+      }
+    },
+    "kwh": {
+      "AEML": {
+        "display": "Units Consumed (kWh)",
+        "aliases": [
+          "Consumption Units(kWh)",
+          "Total units consumed",
+          "Total Consumption",
+          "Actual metered kWh"
+        ]
+      },
+      "TPCD": {
+        "display": "Energy Consumed kWh",
+        "aliases": [
+          "Total kWh",
+          "Total UNITS(kWh)"
+        ]
+      },
+      "BEST": {
+        "display": "Units kWh",
+        "aliases": [
+          "Units Consumed",
+          "एकूण वापर",
+          "एकूण युनिट",
+          "वापर युनिट",
+          "एकूण वीज वापर",
+          "Unlts Consumed",
+          "Street Lighting Units"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Billed Units kWh",
+        "aliases": [
+          "एकूण वापर",
+          "Total Consumption",
+          "एकूण युनिट",
+          "वापर युनिट",
+          "एकूण वीज वापर"
+        ],
+        "headerAliases": [
+          "एकूण"
+        ]
+      }
+    },
+    "kvah": {
+      "AEML": {
+        "display": "Units (kVAh)"
+      },
+      "TPCD": {
+        "display": "Energy Consumed kVAh",
+        "aliases": [
+          "Total kVAh",
+          "Billed Units"
+        ]
+      },
+      "BEST": {
+        "display": "Units kVAh"
+      },
+      "MSEDCL": {
+        "display": "Billed Units kVAh"
+      }
+    },
+    "mdKva": {
+      "AEML": {
+        "display": "Maximum Demand (kVA)",
+        "aliases": [
+          "Maximum Demand (MD)",
+          "MD (kVA)",
+          "Maximum recorded demand"
+        ]
+      },
+      "TPCD": {
+        "display": "Recorded MD kVA",
+        "aliases": [
+          "Maximum Demand kVA",
+          "Recorded Maximum Demand",
+          "RMD(kVA)"
+        ]
+      },
+      "BEST": {
+        "display": "MD kVA",
+        "aliases": [
+          "कमाल मागणी",
+          "नोंदवलेली कमाल मागणी"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Recorded Demand kVA",
+        "aliases": [
+          "Recorded Maximum Demand",
+          "कमाल मागणी",
+          "नोंदवलेली कमाल मागणी",
+          "KVA (MD)",
+          "Recorded MD",
+          "Recorded Demand"
+        ]
+      }
+    },
+    "pf": {
+      "AEML": {
+        "display": "Power Factor",
+        "aliases": [
+          "Average Power Factor"
+        ]
+      },
+      "TPCD": {
+        "display": "Average PF",
+        "aliases": [
+          "Power Factor"
+        ]
+      },
+      "BEST": {
+        "display": "Power Factor",
+        "aliases": [
+          "शक्ती गुणांक",
+          "सरासरी शक्ती गुणांक"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Average Power Factor",
+        "aliases": [
+          "Avg. P.F.",
+          "Billed PF",
+          "शक्ती गुणांक",
+          "सरासरी शक्ती गुणांक"
+        ]
+      }
+    },
+    "energyCharge": {
+      "AEML": {
+        "display": "Energy Charges",
+        "aliases": [
+          "Energy Charge"
+        ]
+      },
+      "TPCD": {
+        "display": "Energy Charges"
+      },
+      "BEST": {
+        "display": "Energy Charges",
+        "aliases": [
+          "उर्जा आकार",
+          "वीज आकार",
+          "ऊर्जा आकार"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Energy Charges",
+        "aliases": [
+          "वीज आकार",
+          "उर्जा आकार",
+          "ऊर्जा आकार"
+        ]
+      }
+    },
+    "fixedCharge": {
+      "AEML": {
+        "display": "Fixed Charges",
+        "aliases": [
+          "Fixed Charge",
+          "Demand/Fixed Charge",
+          "Demand/Flxed Charge"
+        ]
+      },
+      "TPCD": {
+        "display": "Demand Charges",
+        "aliases": [
+          "Fixed Charges"
+        ]
+      },
+      "BEST": {
+        "display": "Fixed Charges",
+        "aliases": [
+          "स्थिर आकार/मागणी आकार",
+          "स्थिर आकार",
+          "मागणी आकार",
+          "Fixed Charges/Demand Charges",
+          "Fixed/Demand Charge"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Demand Charges",
+        "aliases": [
+          "स्थिर आकार",
+          "मागणी आकार",
+          "स्थिर आकार/मागणी आकार"
+        ]
+      }
+    },
+    "wheelingCharge": {
+      "AEML": {
+        "display": "Wheeling Charges",
+        "aliases": [
+          "Wheeling Charge"
+        ]
+      },
+      "TPCD": {
+        "display": "Wheeling Charges"
+      },
+      "BEST": {
+        "display": "Wheeling Charges",
+        "aliases": [
+          "व्हिलींग आकार",
+          "वहन आकार"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Wheeling Charges",
+        "aliases": [
+          "वहन आकार",
+          "व्हिलींग आकार"
+        ]
+      }
+    },
+    "fac": {
+      "AEML": {
+        "display": "Fuel Adjustment Charges",
+        "aliases": [
+          "PPCA",
+          "Power Purchase Cost Adjustment",
+          "Fuel Adjustment Charge (FAC)",
+          "Fuel Adjustment Charges(FAC)",
+          "Power Purchase Cost Adjustment (PPCA)"
+        ]
+      },
+      "TPCD": {
+        "display": "FAC",
+        "aliases": [
+          "Fuel Adjustment Charges",
+          "Power Purchase Cost Adjustment"
+        ]
+      },
+      "BEST": {
+        "display": "FAC Charges",
+        "aliases": [
+          "इंधन समायोजन आकार",
+          "Fuel Adjustment Charges",
+          "इंधन समायोजन शुल्क",
+          "Fuel Adjustment Cost"
+        ]
+      },
+      "MSEDCL": {
+        "display": "FAC",
+        "aliases": [
+          "इंधन समायोजन आकार",
+          "इंधन समायोजन शुल्क"
+        ]
+      }
+    },
+    "electricityDuty": {
+      "AEML": {
+        "display": "Electricity Duty",
+        "aliases": [
+          "Government electricity duty",
+          "Government electrlclty duty"
+        ]
+      },
+      "TPCD": {
+        "display": "Electricity Duty"
+      },
+      "BEST": {
+        "display": "Electricity Duty",
+        "aliases": [
+          "विद्युत शुल्क",
+          "वीज शुल्क"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Electricity Duty",
+        "aliases": [
+          "वीज शुल्क",
+          "विद्युत शुल्क"
+        ]
+      }
+    },
+    "taxOnSale": {
+      "AEML": {
+        "display": "Tax on Sale",
+        "aliases": [
+          "tax on sale of electricity",
+          "Mah. Govt. Tax on Sale of Electricity",
+          "Maharashtra Govt. tax on sale of electricity",
+          "Mah.Govt.Tax on Sale of Electricly"
+        ]
+      },
+      "TPCD": {
+        "display": "TOSE",
+        "aliases": [
+          "Tax on Sale of Electricity"
+        ]
+      },
+      "BEST": {
+        "display": "Tax on Sale",
+        "aliases": [
+          "M.Tax Sale on Electricity",
+          "Tax Sale on Electricity",
+          "वीज विक्री कर",
+          "Maharashtra Tax"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Tax on Sale",
+        "aliases": [
+          "वीज विक्री कर"
+        ]
+      }
+    },
+    "pfAdjustment": {
+      "AEML": {
+        "display": "PF Adjustment",
+        "aliases": [
+          "Power Factor (PF) penalty/incentive",
+          "Misc Charges/Power Factor (Surcharge/Incentive)"
+        ]
+      },
+      "TPCD": {
+        "display": "PF Adjustment Amount",
+        "aliases": [
+          "Power Factor Surcharge/Incentive"
+        ]
+      },
+      "BEST": {
+        "display": "PF Charges",
+        "aliases": [
+          "Power Factor Penalty",
+          "शक्ती गुणांक दंड",
+          "शक्ती गुणांक प्रोत्साहन",
+          "Power Factor Penalty /Incentive"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Power Factor Adjustment",
+        "aliases": [
+          "P.F. Penal",
+          "शक्ती गुणांक दंड",
+          "शक्ती गुणांक प्रोत्साहन",
+          "P.F. Penal Charges/P.F. Inc."
+        ]
+      }
+    },
+    "arrears": {
+      "AEML": {
+        "display": "Arrears",
+        "aliases": [
+          "Previous Outstanding",
+          "Previous Balance",
+          "Net Previous Balance",
+          "Net Previous Balance (C)",
+          "Net prevlaus balance (C)",
+          "NET PREV"
+        ]
+      },
+      "TPCD": {
+        "display": "Previous Balance",
+        "aliases": [
+          "Outstanding Amount",
+          "Past Dues"
+        ]
+      },
+      "BEST": {
+        "display": "Arrears",
+        "aliases": [
+          "निव्वळ बाकी",
+          "निव्वळ बाकी(क)",
+          "Net Arrears",
+          "Past Dues",
+          "मागील थकबाकी",
+          "निव्वळ थकबाकी",
+          "एकूण थकबाकी",
+          "Net Arrears (C)"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Arrears",
+        "aliases": [
+          "एकूण थकबाकी/जमा",
+          "Principal Arrears",
+          "Principle Arrears",
+          "निव्वळ बाकी",
+          "मागील थकबाकी",
+          "निव्वळ थकबाकी",
+          "एकूण थकबाकी"
+        ]
+      }
+    },
+    "netPayable": {
+      "AEML": {
+        "display": "Total Amount Payable",
+        "aliases": [
+          "Net Payable",
+          "Total Payable",
+          "Payable Amount",
+          "Round Sum Payable with this Bill",
+          "Due Amount",
+          "Your bill amount payable",
+          "Round sum payable"
+        ]
+      },
+      "TPCD": {
+        "display": "Net Amount Payable",
+        "aliases": [
+          "Total Amount Payable",
+          "Total Amount Before Due Date"
+        ]
+      },
+      "BEST": {
+        "display": "Amount Payable",
+        "aliases": [
+          "देयक देय रक्कम",
+          "देयकाची एकूण रक्कम",
+          "Total Bill Amount (Rounded)",
+          "Bill Amount Before Due Date",
+          "देयक रक्कम",
+          "एकूण देय रक्कम",
+          "निव्वळ देय रक्कम",
+          "BilAmount Before Due Date",
+          "Bill Amount",
+          "Grand Total",
+          "देय दिनांका पूर्वी रक्कम",
+          "देयकाची रक्कम",
+          "देपकाची रककम"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Net Bill Amount",
+        "aliases": [
+          "देयक रक्कम",
+          "पूर्णांक देयक",
+          "Total Bill (Rounded)",
+          "Total Bill Amount (Rounded)",
+          "पूर्णांक देयक(रु.)",
+          "एकूण देय रक्कम",
+          "निव्वळ देय रक्कम",
+          "Total Bill Amount Payable",
+          "Before PPD"
+        ]
+      }
+    },
+    "ppdDiscount": {
+      "AEML": {
+        "display": "Prompt Payment Discount",
+        "aliases": [
+          "(after discount of Rs"
+        ]
+      },
+      "TPCD": {
+        "display": "Early Payment Rebate",
+        "aliases": [
+          "Prompt Payment Discount",
+          "Discount (if paid on"
+        ]
+      },
+      "BEST": {
+        "display": "Prompt Payment Rebate",
+        "aliases": [
+          "तत्पर प्रदान सूट",
+          "Prompt Payment Discount",
+          "तत्पर देयक भरणा",
+          "तत्पर भरणा सूट"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Prompt Payment Discount",
+        "aliases": [
+          "तत्पर देयक भरणा",
+          "तत्पर प्रदान सूट",
+          "तत्पर भरणा सूट"
+        ]
+      }
+    },
+    "consumerName": {
+      "AEML": {
+        "display": "Consumer Name"
+      },
+      "TPCD": {
+        "display": "Consumer Name"
+      },
+      "BEST": {
+        "display": "Consumer Name",
+        "aliases": [
+          "ग्राहकाचे नाव"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Consumer Name",
+        "aliases": [
+          "ग्राहकाचे नाव"
+        ]
+      }
+    },
+    "address": {
+      "AEML": {
+        "display": "Consumer Address",
+        "aliases": [
+          "Billing Address",
+          "Supply Address",
+          "Address"
+        ]
+      },
+      "TPCD": {
+        "display": "Consumer Address",
+        "aliases": [
+          "Billing Address",
+          "Supply Address",
+          "Address"
+        ]
+      },
+      "BEST": {
+        "display": "Consumer Address",
+        "aliases": [
+          "पत्ता",
+          "देयक पाठविण्याचा पत्ता",
+          "ग्राहकाचा पत्ता",
+          "पुरवठा पत्ता",
+          "Billing Address",
+          "Supply Address",
+          "Address",
+          "Power Supply Address"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Consumer Address",
+        "aliases": [
+          "पत्ता",
+          "देयक पाठविण्याचा पत्ता",
+          "ग्राहकाचा पत्ता",
+          "पुरवठा पत्ता",
+          "Billing Address",
+          "Supply Address",
+          "Address",
+          "Adresss"
+        ]
+      }
+    },
+    "connectedLoadKw": {
+      "AEML": {
+        "display": "Connected Load (kW)"
+      },
+      "TPCD": {
+        "display": "Connected Load kW",
+        "aliases": [
+          "Connected Load"
+        ]
+      },
+      "BEST": {
+        "display": "Connected Load kW",
+        "aliases": [
+          "जोडलेला भार",
+          "जोड भार",
+          "Connected load in KW"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Connected Load",
+        "aliases": [
+          "जोडलेला भार",
+          "जोड भार"
+        ]
+      }
+    },
+    "billedDemandKva": {
+      "AEML": {
+        "display": "Billed Demand (kVA)"
+      },
+      "TPCD": {
+        "display": "Billed Demand kVA",
+        "aliases": [
+          "BMD(kVA)"
+        ]
+      },
+      "BEST": {
+        "display": "Billed Demand kVA",
+        "aliases": [
+          "Billing Demand in KVA",
+          "आकारलेली मागणी",
+          "देयक मागणी"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Billed Demand",
+        "aliases": [
+          "Billing Demand",
+          "आकारलेली मागणी",
+          "देयक मागणी",
+          "Billed Demand (KVA)"
+        ]
+      }
+    },
+    "rkvah": {
+      "AEML": {
+        "display": "Units (RkVAh)",
+        "aliases": [
+          "Reactive Energy Consumption Lag"
+        ]
+      },
+      "TPCD": {
+        "display": "RkVAh",
+        "aliases": [
+          "RkVAh (Lag)",
+          "Total RkVAh"
+        ]
+      },
+      "BEST": {
+        "display": "RkVAh"
+      },
+      "MSEDCL": {
+        "display": "RkVAh",
+        "aliases": [
+          "RKVAH (LAG)"
+        ]
+      }
+    },
+    "loadFactorPct": {
+      "AEML": {
+        "display": "Load Factor"
+      },
+      "TPCD": {
+        "display": "Load Factor"
+      },
+      "BEST": {
+        "display": "Load Factor",
+        "aliases": [
+          "भार घटक"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Load Factor",
+        "aliases": [
+          "भार घटक",
+          "L.F."
+        ]
+      }
+    },
+    "todCharge": {
+      "AEML": {
+        "display": "TOD Charges"
+      },
+      "TPCD": {
+        "display": "TOD Charges"
+      },
+      "BEST": {
+        "display": "TOD Charges",
+        "aliases": [
+          "टी.ओ.डी. आकार"
+        ]
+      },
+      "MSEDCL": {
+        "display": "TOD Tariff EC",
+        "aliases": [
+          "TOD Charges",
+          "TOD Tariff Charges",
+          "टी.ओ.डी. आकार"
+        ]
+      }
+    },
+    "delayedPaymentCharge": {
+      "AEML": {
+        "display": "Delayed Payment Charges",
+        "aliases": [
+          "Delayed payment charge on previous month's bill",
+          "Delayed Payment Charge (DPC) levied",
+          "Delayed Payment Charge"
+        ]
+      },
+      "TPCD": {
+        "display": "Delayed Payment Charges"
+      },
+      "BEST": {
+        "display": "Delayed Payment Charges",
+        "aliases": [
+          "विलंब आकार",
+          "DPC"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Delayed Payment Charges",
+        "aliases": [
+          "विलंब आकार"
+        ]
+      }
+    },
+    "interest": {
+      "AEML": {
+        "display": "Interest Charges",
+        "aliases": [
+          "Interest on Arrears",
+          "Interest charged on arrears"
+        ]
+      },
+      "TPCD": {
+        "display": "Interest",
+        "aliases": [
+          "Interest on Arrears"
+        ]
+      },
+      "BEST": {
+        "display": "Interest Charges",
+        "aliases": [
+          "Interest on Arrears",
+          "थकबाकीवरील व्याज",
+          "Intrest on Arrears",
+          "Interest charged on arrears"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Interest Charges",
+        "aliases": [
+          "व्याज",
+          "थकबाकीवरील व्याज",
+          "Current Interest"
+        ]
+      }
+    },
+    "currentBillAmount": {
+      "AEML": {
+        "display": "Current Month Bill",
+        "aliases": [
+          "Current Bill Amount",
+          "Current month's bill amount",
+          "Currentt month bill amt"
+        ]
+      },
+      "TPCD": {
+        "display": "Current Bill Amount",
+        "aliases": [
+          "Current BillI Amount",
+          "Current BilI Amount"
+        ]
+      },
+      "BEST": {
+        "display": "Current Months Bill Amount",
+        "aliases": [
+          "चालू देयक रक्कम",
+          "चालू देयकाची रक्कम",
+          "चालू वीज देयक",
+          "चाल देयकाची रक्कम",
+          "Total Current Month charges (A+ B)",
+          "Current Months Bill Amount (A)"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Current Bill Amount",
+        "aliases": [
+          "Current Bill",
+          "चालू वीज देयक",
+          "चालू वीज देयक(रु.)",
+          "चालू देयक रक्कम",
+          "TOTAL CURRENT BILL",
+          "TOTAL CURRENT BILL AS PER TARIFF"
+        ]
+      }
+    },
+    "amountByDiscountDate": {
+      "AEML": {
+        "display": "Prompt Payment Amount",
+        "aliases": [
+          "Round sum payable by discount date",
+          "Discounted amount(Round sum)",
+          "Discounted amount"
+        ]
+      },
+      "TPCD": {
+        "display": "Early Payment Amount",
+        "aliases": [
+          "Amount By Discount Date",
+          "Amt by Disc Dt"
+        ]
+      },
+      "BEST": {
+        "display": "Prompt Payment Amount",
+        "aliases": [
+          "तत्पर भरणा रक्कम"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Prompt Payment Amount",
+        "aliases": [
+          "Discounted Amount",
+          "तत्पर भरणा रक्कम",
+          "After PPD"
+        ]
+      }
+    },
+    "amountAfterDueDate": {
+      "AEML": {
+        "display": "Late Payment Amount",
+        "aliases": [
+          "after due date(Round sum):",
+          "Amount after due date(Round sum)",
+          "Round sum payable after due date",
+          "After due date",
+          "Roundsum payable between"
+        ]
+      },
+      "TPCD": {
+        "display": "Late Payment Amount",
+        "aliases": [
+          "Amount After Due Date",
+          "Amt After Due Dt"
+        ]
+      },
+      "BEST": {
+        "display": "Late Payment Amount",
+        "aliases": [
+          "Bill Amount After Due Date",
+          "Amount payable after due date",
+          "देय दिनांकानंतर रक्कम"
+        ]
+      },
+      "MSEDCL": {
+        "display": "Late Payment Amount",
+        "aliases": [
+          "Late Payable Amount",
+          "देय दिनांकानंतर रक्कम",
+          "या तारखे नंतर",
+          "After this date",
+          "IF PAID AFTER"
+        ]
+      }
+    }
+  }
+}

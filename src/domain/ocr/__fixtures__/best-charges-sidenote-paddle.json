@@ -1,0 +1,175 @@
+{
+"_note": "PP-OCRv5 output of a BEST bill page 2, charges table rows only: a side note shares the Fuel Adjustment row.",
+"page2": [
+{
+"text": "Fixed Charges / Demand Charges",
+"conf": 0.9931,
+"box": [
+112,w
+96,
+372,
+32
+]
+},
+{
+"text": "160.00",
+"conf": 0.9992,
+"box": [
+670,
+99,
+75,
+29
+]
+},
+{
+"text": "Energy Charges",
+"conf": 0.9927,
+"box": [
+111,
+130,
+176,
+33
+]
+},
+{
+"text": "218.05",
+"conf": 0.9994,
+"box": [
+670,
+133,
+74,
+27
+]
+},
+{
+"text": " *Prompt payment discount of Rs. 5.66 will be given if payment is made on / before",
+"conf": 0.971,
+"box": [
+756,
+131,
+737,
+30
+]
+},
+{
+"text": "Wheeling Charges",
+"conf": 0.9774,
+"box": [
+111,
+163,
+204,
+34
+]
+},
+{
+"text": "187.46",
+"conf": 0.998,
+"box": [
+669,
+164,
+77,
+32
+]
+},
+{
+"text": "21/05/2026.",
+"conf": 0.999,
+"box": [
+760,
+158,
+112,
+21
+]
+},
+{
+"text": "*Authority Billing under Authority code : 5103",
+"conf": 0.9784,
+"box": [
+756,
+177,
+410,
+28
+]
+},
+{
+"text": "Fuel Adjustment Charges",
+"conf": 0.9976,
+"box": [
+112,
+197,
+283,
+32
+]
+},
+{
+"text": "0.00",
+"conf": 0.9991,
+"box": [
+693,
+199,
+53,
+30
+]
+},
+{
+"text": "*If you have paid arrs Rs.11.96,please bring the paid bill and pay Rs.670.00 .",
+"conf": 0.9696,
+"box": [
+758,
+201,
+674,
+25
+]
+},
+{
+"text": "Electricity Duty",
+"conf": 0.9922,
+"box": [
+111,
+231,
+180,
+31
+]
+},
+{
+"text": "90.48",
+"conf": 0.999,
+"box": [
+681,
+232,
+64,
+30
+]
+},
+{
+"text": "M.Tax Sale on Electricity",
+"conf": 0.9842,
+"box": [
+111,
+262,
+282,
+34
+]
+},
+{
+"text": "37.02",
+"conf": 0.9988,
+"box": [
+681,
+264,
+66,
+33
+]
+},
+{
+"text": "Power Factor Penalty /Incentive",
+"conf": 0.9744,
+"box": [
+112,
+299,
+366,
+28
+]
+}
+]
+}
