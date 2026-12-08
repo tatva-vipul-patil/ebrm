@@ -1,7 +1,0 @@
-paddlepaddle==3.2.2
-paddleocr==3.7.0
-paddlex==3.7.2
-fastapi==0.142.2
-uvicorn==0.54.0
-pillow
-pypdfium2
